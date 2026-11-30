@@ -243,11 +243,20 @@ COMMON_SKILLS = [
     "ponytail",
 ]
 
+# Skills excluded from bulk/nightly discovery because replaying them against live MCP
+# tools causes side effects (e.g. creating duplicate Linear tickets).
+EXCLUDED_SKILLS = {
+    "rhl-create-ticket",
+    "rhl-ticket-to-pr",
+}
+
 def get_rhl_skills(include_common: bool = False, target: str | None = None) -> dict[str, str]:
     skills = {}
     pattern = os.path.join(SKILLS_ROOT, "rhl-*", "SKILL.md")
     for p in sorted(glob.glob(pattern)):
         dir_name = os.path.basename(os.path.dirname(p))
+        if dir_name in EXCLUDED_SKILLS and target != dir_name:
+            continue
         skills[dir_name] = p
     if include_common:
         for name in COMMON_SKILLS:
@@ -366,6 +375,9 @@ def run_sleep_cycle(args: argparse.Namespace, dry_run: bool) -> int:
             backend=backend_instance,
         )
         print(f"[{skill_name}] Outcome: accepted={outcome.report.accepted} score={outcome.report.baseline_score:.3f}->{outcome.report.candidate_score:.3f} gate_action={outcome.report.gate_action}")
+        if not dry_run and getattr(args, "auto_adopt", False) and outcome.report.accepted and getattr(outcome, "staging_dir", None):
+            print(f"[{skill_name}] Auto-adopting accepted proposal from {outcome.staging_dir}...")
+            subprocess.run(["skillopt-sleep", "adopt", "--project", args.project, "--staging", outcome.staging_dir, "--legacy"])
     return 0
 
 def cmd_dry_run(args: argparse.Namespace) -> int:
@@ -380,16 +392,48 @@ def cmd_status(args: argparse.Namespace) -> int:
     return proc.returncode
 
 def cmd_adopt(args: argparse.Namespace) -> int:
-    cmd = ["skillopt-sleep", "adopt", "--project", args.project]
-    if args.all:
-        cmd.append("--all-skills")
-    elif args.skill:
-        cmd.extend(["--skill", args.skill])
-    else:
+    staging_base = os.path.join(args.project, ".skillopt-sleep", "staging")
+    if not os.path.isdir(staging_base):
+        print(f"No staging directory found at {staging_base}")
+        return 1
+    if not (args.all or args.skill):
         print("Please specify either --skill <NAME> or --all to adopt staged proposals.")
         return 1
-    proc = subprocess.run(cmd)
-    return proc.returncode
+    staging_dirs = sorted(
+        [os.path.join(staging_base, d) for d in os.listdir(staging_base) if os.path.isdir(os.path.join(staging_base, d))],
+        reverse=True,
+    )
+    adopted_count = 0
+    for sdir in staging_dirs:
+        mpath = os.path.join(sdir, "manifest.json")
+        if not os.path.isfile(mpath):
+            continue
+        try:
+            with open(mpath, "r", encoding="utf-8") as f:
+                manifest = json.load(f)
+        except Exception:
+            continue
+        if not manifest.get("accepted"):
+            continue
+        live_skill = manifest.get("live_skill_path", "")
+        skill_dir_name = os.path.basename(os.path.dirname(live_skill)) if live_skill else ""
+        if args.skill and args.skill != skill_dir_name:
+            continue
+        cmd = ["skillopt-sleep", "adopt", "--project", args.project, "--staging", sdir]
+        if manifest.get("has_managed_skill"):
+            cmd.append("--legacy")
+        else:
+            cmd.append("--all-skills")
+        print(f"Adopting staged proposal for {skill_dir_name} from {os.path.basename(sdir)}...")
+        proc = subprocess.run(cmd)
+        if proc.returncode == 0:
+            adopted_count += 1
+        if args.skill:
+            return proc.returncode
+    if adopted_count == 0:
+        print("No matching accepted staged proposals found.")
+        return 1
+    return 0
 
 def main():
     parser = argparse.ArgumentParser(description="SkillOpt Manager for RHL Agent Skills (OMP & AGY enabled).")
@@ -412,6 +456,7 @@ def main():
         p.add_argument("--model", default=None, help="Model override")
         p.add_argument("--preferences", default=None, help="House rules / preferences for optimizer")
 
+        p.add_argument("--auto-adopt", action="store_true", help="Automatically adopt proposals that pass validation gate")
     p_status = subparsers.add_parser("status", help="Show current state and latest staged proposals.")
     p_status.add_argument("--project", default=PROJECT_DIR, help=HELP_RHL_PROJECT)
 

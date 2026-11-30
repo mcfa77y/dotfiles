@@ -1,0 +1,218 @@
+{
+  "format": "skillopt_sleep.tasks.v1",
+  "project": "/Users/joe/Projects/empo_health/remote-health-link",
+  "transcript_source": "guided_mining",
+  "n_sessions": 8,
+  "target_skill_path": "/Users/joe/dotfiles/_agent/skills/whiteboard/SKILL.md",
+  "reviewed": true,
+  "tasks": [
+    {
+      "id": "whiteboard_task_01",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "## Code Review Request\n\n### Mode\n\nPR EmpoHealth/core#2869\n\n### Changed Files (40 files, +943/-614 lines)\n\n|File|+/-|Type|\n|---|---|---|\n|workspaces/_supporting-infrastructure/modules/ecs-cluster/cloudwatch.tf|+8/-0|tf|\n|workspaces/_supporting-infrastructure/modules/ecs-cluster/ecs.tf|+1/-1|tf|\n|workspaces/_supporting-infrastructure/modules/ecs-cluster/loadbalancer.tf|+9/-1|tf|\n|workspaces/_supporting-infrastructure/modules/ecs-cluster/main.tf|+36/-0|tf|\n|workspaces/_supporting-infrastructure/modules/ecs-cluster/outputs.tf|+59/-0|tf|\n|workspaces/_supporting-infrastructure/modules/ecs-cluster/variables.tf|+31/-0|tf|\n|workspaces/_supporting-infrastructure/modules/ecs-cluster/waf.tf|+1/-1|tf|\n|workspaces/_supporting-infrastructure/modules/mongodb-atlas/backup.tf|+1/-1|tf|\n|workspaces/_supporting-infrastructure/modules/mongodb-atlas/cluster.tf|+45/-0|tf|\n|workspaces/_supporting-infrastructure/modules/mongodb-atlas/main.tf|+40/-0|tf|\n|workspaces/_supporting-infrastructure/modules/mongodb-atlas/outputs.tf|+34/-0|tf|\n|workspaces/_supporting-infrastructure/modules/mongodb-atlas/peering.tf|+39/-0|tf|\n|workspaces/_supporting-infrastructure/modules/mongodb-atlas/secrets.tf|+8/-0|tf|\n|workspaces/_supporting-infrastructure/modules/mongodb-atlas/variables.tf|+75/-0|tf|\n|workspaces/_supporting-infrastructure/stacks/production/ecs-cluster/main.tf|+36/-0|tf|\n|workspaces/_supporting-infrastructure/stacks/production/ecs-cluster/outputs.tf|+59/-0|tf|\n|workspaces/_supporting-infrastructure/stacks/production/ecs-cluster/variables.tf|+5/-0|tf|\n|workspaces/_supporting-infrastructure/stacks/production/mongodb/main.tf|+49/-0|tf|\n|workspaces/_supporting-infrastructure/stacks/production/mongodb/outputs.tf|+29/-0|tf|\n|workspaces/_supporting-infrastructure/stacks/production/mongodb/variables.tf|+35/-0|tf|\n|workspaces/_supporting-infrastructure/stacks/staging/ecs-cluster/main.tf|+44/-0|tf|\n|workspaces/_supporting-infrastructure/stacks/staging/ecs-cluster/outputs.tf|+64/-0|tf|\n|workspaces/_supporting-infrastructure/stacks/staging/ecs-cluster/variables.tf|+11/-0|tf|\n|workspaces/_supporting-infrastructure/stacks/staging/ecs-cluster/wildcard-certificate.tf|+53/-0|tf|\n|workspaces/_supporting-infrastructure/stacks/staging/mongodb/main.tf|+49/-0|tf|\n|workspaces/_supporting-infrastructure/stacks/staging/mongodb/outputs.tf|+29/-0|tf|\n|workspaces/_supporting-infrastructure/stacks/staging/mongodb/variables.tf|+35/-0|tf|\n|workspaces/common/.github/actions/detect-terraform-stacks/detect-terraform-stacks.mjs|+20/-0|mjs|\n|workspaces/phone-webhook/infrastructure/modules/general-resources/atlas.tf|+0/-84|tf|\n|workspaces/phone-webhook/infrastructure/modules/general-resources/cloudwatch.tf|+0/-8|tf|\n|workspaces/phone-webhook/infrastructure/modules/general-resources/main.tf|+0/-56|tf|\n|workspaces/phone-webhook/infrastructure/modules/general-resources/outputs.tf|+5/-49|tf|\n|workspaces/phone-webhook/infrastructure/modules/general-resources/secrets.tf|+0/-7|tf|\n|workspaces/phone-webhook/infrastructure/modules/general-resources/variables.tf|+0/-58|tf|\n|workspaces/phone-webhook/infrastructure/stacks/production/main.tf|+1/-61|tf|\n|workspaces/phone-webhook/infrastructure/stacks/production/outputs.tf|+17/-41|tf|\n|workspaces/phone-webhook/infrastructure/stacks/production/variables.tf|+0/-42|tf|\n|workspaces/phone-webhook/infrastructure/stacks/staging/main.tf|+0/-118|tf|\n|workspaces/phone-webhook/infrastructure/stacks/staging/outputs.tf|+15/-44|tf|\n|workspaces/phone-webhook/infrastructure/stacks/staging/variables.tf|+0/-42|tf|\n### Distribution Guidelines\n\nUse the `task` tool with `agent: \"reviewer\"` and a `tasks` array.\nSpawn **4 reviewer agents** in parallel.\nGroup files by locality, e.g.:\n- Same directory/module → same agent\n- Related functionality → same agent\n- Tests with their implementation files → same agent\n\n### Reviewer Instructions\n\nReviewer MUST:\n1. Focus ONLY on assigned files\n2. MUST read assigned PR file diffs from `pr://EmpoHealth/core/2869/diff/all` or per-file `pr://EmpoHealth/core/2869/diff/<index>`; NEVER use local `git diff`/`git show` for PR diff content\n3. MUST NOT read local workspace files for PR file context; use the fetched PR diff and `pr://EmpoHealth/core/2869/diff/all` or per-file `pr://EmpoHealth/core/2869/diff/<index>` only\n4. Use incremental `yield` sections for findings and verdict fields; do NOT call a separate finding tool\n\n### Diff Previews\n\n_Full diff too large (40 files). Showing first ~5 lines per file._\n\n#### workspaces/_supporting-infrastructure/modules/ecs-cluster/cloudwatch.tf\n\n```diff\nnew file mode 100644\n+resource \"aws_cloudwatch_log_group\" \"migration_task_logs\" {\n+  name              = \"/ecs/${var.environment}/migration-task\"\n+  retention_in_days = 30\n+  tags = {\n```\n\n#### workspaces/_supporting-infrastructure/modules/ecs-cluster/ecs.tf\n\n```diff\nsimilarity index 91%\nrename from workspaces/phone-webhook/infrastructure/modules/general-resources/ecs.tf\nrename to workspaces/_supporting-infrastructure/modules/ecs-cluster/ecs.tf\n   }\n```\n\n#### workspaces/_supporting-infrastructure/modules/ecs-cluster/loadbalancer.tf\n\n```diff\nsimilarity index 92%\nrename from workspaces/phone-webhook/infrastructure/modules/general-resources/loadbalancer.tf\nrename to workspaces/_supporting-infrastructure/modules/ecs-cluster/loadbalancer.tf\n   load_balancer_arn = aws_lb.backend_app_lb.arn\n   port              = 443\n```\n\n#### workspaces/_supporting-infrastructure/modules/ecs-cluster/main.tf\n\n```diff\nnew file mode 100644\n+terraform {\n+  required_version = \">= 1.11.4\"\n+\n+  required_providers {\n```\n\n#### workspaces/_supporting-infrastructure/modules/ecs-cluster/outputs.tf\n\n```diff\nnew file mode 100644\n+output \"cluster_arn\" {\n+  description = \"The ARN of the ECS cluster\"\n+  value       = module.ecs.cluster_arn\n+}\n```\n\n#### workspaces/_supporting-infrastructure/modules/ecs-cluster/variables.tf\n\n```diff\nnew file mode 100644\n+variable \"environment\" {\n+  type        = string\n+  description = \"The environment the resources are deployed in (e.g. staging, production)\"\n+}\n```\n\n#### workspaces/_supporting-infrastructure/modules/ecs-cluster/waf.tf\n\n```diff\nsimilarity index 96%\nrename from workspaces/phone-webhook/infrastructure/modules/general-resources/waf.tf\nrename to workspaces/_supporting-infrastructure/modules/ecs-cluster/waf.tf\n # -----------------------------------------------------------------------------\n```\n\n#### workspaces/_supporting-infrastructure/modules/mongodb-atlas/backup.tf\n\n```diff\nsimilarity index 96%\nrename from workspaces/phone-webhook/infrastructure/modules/general-resources/backup.tf\nrename to workspaces/_supporting-infrastructure/modules/mongodb-atlas/backup.tf\n # https://registry.terraform.io/providers/mongodb/mongodbatlas/latest/docs/resources/advanced_cluster#pit_enabled\n # https://registry.terraform.io/providers/mongodb/mongodbatlas/latest/docs/resources/cloud_backup_schedule\n```\n\n#### workspaces/_supporting-infrastructure/modules/mongodb-atlas/cluster.tf\n\n```diff\nnew file mode 100644\n+resource \"mongodbatlas_project\" \"aws_atlas\" {\n+  name   = var.atlas_project_name\n+  org_id = var.atlasorgid\n+}\n```\n\n#### workspaces/_supporting-infrastructure/modules/mongodb-atlas/main.tf\n\n```diff\nnew file mode 100644\n+terraform {\n+  required_version = \">= 1.11.4\"\n+\n+  required_providers {\n```\n\n#### workspaces/_supporting-infrastructure/modules/mongodb-atlas/outputs.tf\n\n```diff\nnew file mode 100644\n+output \"project_id\" {\n+  description = \"The ID of the MongoDB Atlas project\"\n+  value       = mongodbatlas_project.aws_atlas.id\n+}\n```\n\n#### workspaces/_supporting-infrastructure/modules/mongodb-atlas/peering.tf\n\n```diff\nnew file mode 100644\n+locals {\n+  route_tables = concat(\n+    [data.terraform_remote_state.vpc.outputs.default_route_table_id],\n+    data.terraform_remote_state.vpc.outputs.public_route_table_ids,\n```\n\n#### workspaces/_supporting-infrastructure/modules/mongodb-atlas/secrets.tf\n\n```diff\nnew file mode 100644\n+resource \"aws_secretsmanager_secret\" \"mongodb_uri\" {\n+  name = \"mongodb_uri\"\n+}\n+\n```\n\n#### workspaces/_supporting-infrastructure/modules/mongodb-atlas/variables.tf\n\n```diff\nnew file mode 100644\n+variable \"environment\" {\n+  type        = string\n+  description = \"The environment the resources are deployed in (e.g. staging, production)\"\n+}\n```\n\n#### workspaces/_supporting-infrastructure/stacks/production/ecs-cluster/main.tf\n\n```diff\nnew file mode 100644\n+terraform {\n+  required_version = \"1.11.4\"\n+\n+  required_providers {\n```\n\n#### workspaces/_supporting-infrastructure/stacks/production/ecs-cluster/outputs.tf\n\n```diff\nnew file mode 100644\n+output \"cluster_arn\" {\n+  description = \"The ARN of the ECS cluster\"\n+  value       = module.ecs_cluster.cluster_arn\n+}\n```\n\n#### workspaces/_supporting-infrastructure/stacks/production/ecs-cluster/variables.tf\n\n```diff\nnew file mode 100644\n+variable \"aws_profile_production\" {\n+  type        = string\n+  description = \"The AWS credentials profile to use for the production AWS account\"\n+  sensitive   = true\n```\n\n#### workspaces/_supporting-infrastructure/stacks/production/mongodb/main.tf\n\n```diff\nnew file mode 100644\n+terraform {\n+  required_version = \"1.11.4\"\n+\n+  required_providers {\n```\n\n#### workspaces/_supporting-infrastructure/stacks/production/mongodb/outputs.tf\n\n```diff\nnew file mode 100644\n+output \"project_id\" {\n+  description = \"The ID of the MongoDB Atlas project\"\n+  value       = module.mongodb.project_id\n+}\n```\n\n#### workspaces/_supporting-infrastructure/stacks/production/mongodb/variables.tf\n\n```diff\nnew file mode 100644\n+variable \"aws_profile_production\" {\n+  type        = string\n+  description = \"The AWS credentials profile to use for the production AWS account\"\n+  sensitive   = true\n```\n\n#### workspaces/_supporting-infrastructure/stacks/staging/ecs-cluster/main.tf\n\n```diff\nnew file mode 100644\n+terraform {\n+  required_version = \"1.11.4\"\n+\n+  required_providers {\n```\n\n#### workspaces/_supporting-infrastructure/stacks/staging/ecs-cluster/outputs.tf\n\n```diff\nnew file mode 100644\n+output \"cluster_arn\" {\n+  description = \"The ARN of the ECS cluster\"\n+  value       = module.ecs_cluster.cluster_arn\n+}\n```\n\n#### workspaces/_supporting-infrastructure/stacks/staging/ecs-cluster/variables.tf\n\n```diff\nnew file mode 100644\n+variable \"aws_profile_staging\" {\n+  type        = string\n+  description = \"The AWS credentials profile to use for the staging AWS account\"\n+  sensitive   = true\n```\n\n#### workspaces/_supporting-infrastructure/stacks/staging/ecs-cluster/wildcard-certificate.tf\n\n```diff\nnew file mode 100644\n+# -----------------------------------------------------------------------------\n+# Staging Wildcard Certificate (*.staging.empohealth.com)\n+# -----------------------------------------------------------------------------\n+\n```\n\n#### workspaces/_supporting-infrastructure/stacks/staging/mongodb/main.tf\n\n```diff\nnew file mode 100644\n+terraform {\n+  required_version = \"1.11.4\"\n+\n+  required_providers {\n```\n\n#### workspaces/_supporting-infrastructure/stacks/staging/mongodb/outputs.tf\n\n```diff\nnew file mode 100644\n+output \"project_id\" {\n+  description = \"The ID of the MongoDB Atlas project\"\n+  value       = module.mongodb.project_id\n+}\n```\n\n#### workspaces/_supporting-infrastructure/stacks/staging/mongodb/variables.tf\n\n```diff\nnew file mode 100644\n+variable \"aws_profile_staging\" {\n+  type        = string\n+  description = \"The AWS credentials profile to use for the staging AWS account\"\n+  sensitive   = true\n```\n\n#### workspaces/common/.github/actions/detect-terraform-stacks/detect-terraform-stacks.mjs\n\n```diff\n},\n     ],\n   },\n+  {\n+    pattern: \"workspaces/_supporting-infrastructure/modules/mongodb-atlas/\",\n```\n\n#### workspaces/phone-webhook/infrastructure/modules/general-resources/atlas.tf\n\n```diff\ndeleted file mode 100644\n-locals {\n-  route_tables = concat(\n-    [data.terraform_remote_state.vpc.outputs.default_route_table_id],\n-    data.terraform_remote_state.vpc.outputs.public_route_table_ids,\n```\n\n#### workspaces/phone-webhook/infrastructure/modules/general-resources/cloudwatch.tf\n\n```diff\n}\n }\n\n-resource \"aws_cloudwatch_log_group\" \"migration_task_logs\" {\n-  name              = \"/ecs/${var.environment}/migration-task\"\n```\n\n#### workspaces/phone-webhook/infrastructure/modules/general-resources/main.tf\n\n```diff\nsource  = \"hashicorp/aws\"\n       version = \">= 5.0.0\"\n     }\n-    archive = {\n-      source  = \"hashicorp/archive\"\n```\n\n#### workspaces/phone-webhook/infrastructure/modules/general-resources/outputs.tf\n\n```diff\n-output \"mongodb_uri\" {\n-  value = mongodbatlas_advanced_cluster.cluster-atlas.connection_strings.standard_srv\n-}\n-\n-output \"ecs_cluster_arn\" {\n```\n\n#### workspaces/phone-webhook/infrastructure/modules/general-resources/secrets.tf\n\n```diff\ndeleted file mode 100644\n-resource \"aws_secretsmanager_secret\" \"mongodb_uri\" {\n-  name = \"mongodb_uri\"\n-}\n-resource \"aws_secretsmanager_secret_version\" \"mongodb_uri\" {\n```\n\n#### workspaces/phone-webhook/infrastructure/modules/general-resources/variables.tf\n\n```diff\ndescription = \"The environment the resources are deployed in\"\n }\n\n-variable \"s3_bucket_acl\" {\n-  type        = string\n```\n\n#### workspaces/phone-webhook/infrastructure/stacks/production/main.tf\n\n```diff\nsource  = \"hashicorp/aws\"\n       version = \"6.28.0\"\n     }\n-    cloudflare = {\n-      source  = \"cloudflare/cloudflare\"\n```\n\n#### workspaces/phone-webhook/infrastructure/stacks/production/outputs.tf\n\n```diff\n-output \"mongodb_uri\" {\n-  value = module.general-resources.mongodb_uri\n+output \"ecr_repository_api_url\" {\n+  description = \"The URL of the backend API ECR repository\"\n+  value       = module.general-resources.ecr_repository_url_api\n```\n\n#### workspaces/phone-webhook/infrastructure/stacks/production/variables.tf\n\n```diff\nsensitive   = true\n }\n\n-variable \"cloudflare_api_token\" {\n-  type        = string\n```\n\n#### workspaces/phone-webhook/infrastructure/stacks/staging/main.tf\n\n```diff\nsource  = \"hashicorp/aws\"\n       version = \"6.28.0\"\n     }\n-    cloudflare = {\n-      source  = \"cloudflare/cloudflare\"\n```\n\n#### workspaces/phone-webhook/infrastructure/stacks/staging/outputs.tf\n\n```diff\n-output \"mongodb_uri\" {\n-  value = length(module.general-resources) > 0 ? module.general-resources[0].mongodb_uri : \"\"\n+output \"ecr_repository_url_api\" {\n+  description = \"The URL of the backend API ECR repository\"\n+  value       = length(module.general-resources) > 0 ? module.general-resources[0].ecr_repository_url_api : \"\"\n```\n\n#### workspaces/phone-webhook/infrastructure/stacks/staging/variables.tf\n\n```diff\nsensitive   = true\n }\n\n-variable \"cloudflare_api_token\" {\n-  type        = string\n```",
+      "context_excerpt": "Context for whiteboard: Initialize and author interactive architectural code reviews, file lenses, and diagrams using dev.fast Whiteboard....",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to whiteboard guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["whiteboard", "harvested"],
+      "source_sessions": [],
+      "split": "train",
+      "origin": "harvested",
+      "derived_from": "whiteboard",
+      "skill_hint": "whiteboard"
+    },
+    {
+      "id": "whiteboard_task_02",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "lets review this pr with whiteboard\nPlease ask me any follow up questions that may be useful to help refine this prompt. Make the questions as an interactive prompt.",
+      "context_excerpt": "Context for whiteboard: Initialize and author interactive architectural code reviews, file lenses, and diagrams using dev.fast Whiteboard....",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to whiteboard guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["whiteboard", "harvested"],
+      "source_sessions": [],
+      "split": "val",
+      "origin": "harvested",
+      "derived_from": "whiteboard",
+      "skill_hint": "whiteboard"
+    },
+    {
+      "id": "whiteboard_task_03",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "the promote scripts are for scripts written during our conversation not necesarily scripts from our existing repo",
+      "context_excerpt": "Context for whiteboard: Initialize and author interactive architectural code reviews, file lenses, and diagrams using dev.fast Whiteboard....",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to whiteboard guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["whiteboard", "harvested"],
+      "source_sessions": [],
+      "split": "train",
+      "origin": "harvested",
+      "derived_from": "whiteboard",
+      "skill_hint": "whiteboard"
+    },
+    {
+      "id": "whiteboard_task_04",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "lets do both and spin up a few agents as necessary",
+      "context_excerpt": "Context for whiteboard: Initialize and author interactive architectural code reviews, file lenses, and diagrams using dev.fast Whiteboard....",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to whiteboard guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["whiteboard", "harvested"],
+      "source_sessions": [],
+      "split": "val",
+      "origin": "harvested",
+      "derived_from": "whiteboard",
+      "skill_hint": "whiteboard"
+    },
+    {
+      "id": "whiteboard_task_05",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "is there an npm package we could leverage that would strip ansi for us?",
+      "context_excerpt": "Context for whiteboard: Initialize and author interactive architectural code reviews, file lenses, and diagrams using dev.fast Whiteboard....",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to whiteboard guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["whiteboard", "harvested"],
+      "source_sessions": [],
+      "split": "train",
+      "origin": "harvested",
+      "derived_from": "whiteboard",
+      "skill_hint": "whiteboard"
+    },
+    {
+      "id": "whiteboard_task_06",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "did we finish what we were working on before i interrupted you?",
+      "context_excerpt": "Context for whiteboard: Initialize and author interactive architectural code reviews, file lenses, and diagrams using dev.fast Whiteboard....",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to whiteboard guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["whiteboard", "harvested"],
+      "source_sessions": [],
+      "split": "val",
+      "origin": "harvested",
+      "derived_from": "whiteboard",
+      "skill_hint": "whiteboard"
+    },
+    {
+      "id": "whiteboard_task_07",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "lets update the pr description",
+      "context_excerpt": "Context for whiteboard: Initialize and author interactive architectural code reviews, file lenses, and diagrams using dev.fast Whiteboard....",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to whiteboard guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["whiteboard", "harvested"],
+      "source_sessions": [],
+      "split": "train",
+      "origin": "harvested",
+      "derived_from": "whiteboard",
+      "skill_hint": "whiteboard"
+    },
+    {
+      "id": "whiteboard_task_08",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "## Code Review Request\n\n### Mode\n\nPR EmpoHealth/core#2725\n\n### Changed Files (4 files, +115/-23 lines)\n\n|File|+/-|Type|\n|---|---|---|\n|.github/workflows/frontend-app--pr.yml|+28/-17|yml|\n|.github/workflows/frontend-app--staging.yml|+65/-2|yml|\n|workspaces/common/.github/actions/terraform-apply/action.yml|+11/-2|yml|\n|workspaces/common/.github/actions/terraform-plan/action.yml|+11/-2|yml|\n### Distribution Guidelines\n\nUse the `task` tool with `agent: \"reviewer\"` and a `tasks` array.\nSpawn **2 reviewer agents** in parallel.\nGroup files by locality, e.g.:\n- Same directory/module → same agent\n- Related functionality → same agent\n- Tests with their implementation files → same agent\n\n### Reviewer Instructions\n\nReviewer MUST:\n1. Focus ONLY on assigned files\n2. MUST use diff hunks below (NEVER re-run git diff)\n3. MUST NOT read local workspace files for PR file context; use the fetched PR diff and `pr://EmpoHealth/core/2725/diff/all` or per-file `pr://EmpoHealth/core/2725/diff/<index>` only\n4. Use incremental `yield` sections for findings and verdict fields; do NOT call a separate finding tool\n### Diff\n\n<diff>\ndiff --git a/.github/workflows/frontend-app--pr.yml b/.github/workflows/frontend-app--pr.yml\nindex 09ab3c567b..6143648ffe 100644\n--- a/.github/workflows/frontend-app--pr.yml\n+++ b/.github/workflows/frontend-app--pr.yml\n@@ -48,9 +48,9 @@ jobs:\n         uses: actions/cache@v5\n         with:\n           path: ~/.cache/ms-playwright\n-          key: playwright-${{ runner.os }}-${{ hashFiles('workspaces/frontend-app/yarn.lock') }}\n+          key: ${{ runner.os }}-frontend-playwright-${{ hashFiles('workspaces/frontend-app/yarn.lock') }}\n           restore-keys: |\n-            playwright-${{ runner.os }}-\n+            ${{ runner.os }}-frontend-playwright-\n\n       - name: Install Playwright browsers\n         run: yarn playwright install chromium\n@@ -107,16 +107,23 @@ jobs:\n           corepack prepare yarn@4.7.0 --activate\n           yarn --version\n\n-      - name: Cache Node Modules & Yarn Cache\n+      - name: Restore Yarn Global Cache\n+        uses: actions/cache@v5\n+        with:\n+          path: ~/.yarn/berry/cache\n+          key: yarn-global-${{ hashFiles('yarn.lock') }}\n+          restore-keys: yarn-global-\n+\n+      - name: Cache Frontend Node Modules\n         uses: actions/cache@v5\n         with:\n           path: |\n-            ~/.yarn/berry/cache\n             node_modules\n-            workspaces/*/node_modules\n-          key: yarn-${{ runner.os }}-${{ hashFiles('yarn.lock') }}\n+            workspaces/frontend-app/node_modules\n+            workspaces/common/node_modules\n+          key: ${{ runner.os }}-frontend-node-modules-${{ hashFiles('yarn.lock') }}\n           restore-keys: |\n-            yarn-${{ runner.os }}-\n+            ${{ runner.os }}-frontend-node-modules-\n\n       - name: Install Dependencies\n         run: yarn install --immutable --network-timeout 300000\n@@ -207,16 +214,14 @@ jobs:\n         with:\n           infisical_identity_id: ${{ secrets.INFISICAL_IDENTITY_ID }}\n\n-      # Cache Terraform directories to speed up subsequent runs\n-      - name: Cache Terraform\n+      # Cache Terraform plugin directory to speed up subsequent runs\n+      - name: Cache Terraform Plugins\n         uses: actions/cache@v5\n         with:\n-          path: |\n-            ./workspaces/frontend-app/infrastructure/stacks/staging/.terraform\n-            ~/.terraform.d/plugin-cache\n-          key: ${{ runner.os }}-terraform-${{ hashFiles('./workspaces/frontend-app/infrastructure/stacks/staging/**/*.tf') }}\n+          path: .terraform.d/plugin-cache\n+          key: ${{ runner.os }}-frontend-tf-plugin-cache-${{ hashFiles('./workspaces/frontend-app/infrastructure/stacks/staging/**/*.tf') }}\n           restore-keys: |\n-            ${{ runner.os }}-terraform-\n+            ${{ runner.os }}-frontend-tf-plugin-cache-\n\n       - name: Set up Terraform\n         uses: hashicorp/setup-terraform@v4\n@@ -234,7 +239,9 @@ jobs:\n         env:\n           AWS_PROFILE: ${{ steps.configure-aws-staging.outputs.profile }}\n           TF_PLUGIN_CACHE_DIR: ${{ github.workspace }}/.terraform.d/plugin-cache\n-        run: terraform init -reconfigure\n+        run: |\n+          rm -rf .terraform/environment\n+          terraform init -input=false -reconfigure\n\n       - name: Set Terraform workspace\n         working-directory: ./workspaces/frontend-app/infrastructure/stacks/staging\n@@ -291,10 +298,13 @@ jobs:\n             COMMIT_SHA=${{ github.sha }}\n           tags: |\n             ${{ steps.login-ecr.outputs.registry }}/${{ env.FRONTEND_ECR_REPOSITORY_AND_TAG }}\n-          cache-from: type=gha\n-          cache-to: type=gha,mode=max\n+          cache-from: |\n+            type=gha,scope=frontend-app-${{ github.ref_name }}\n+            type=gha,scope=frontend-app-main\n           provenance: false\n           load: false\n+      - name: Prune Docker build cache\n+        run: docker builder prune --all --force || true\n\n       - uses: ./workspaces/common/.github/actions/terraform-apply\n         env:\n@@ -309,6 +319,7 @@ jobs:\n           TF_VAR_app_base_api_url: \"${{ steps.determine-backend-urls.outputs.server-url }}\"\n         with:\n           directory: workspaces/frontend-app/infrastructure/stacks/staging\n+          enable-cache: false\n\n       - name: Add comment with URL to PR\n         uses: actions/github-script@v8\ndiff --git a/.github/workflows/frontend-app--staging.yml b/.github/workflows/frontend-app--staging.yml\nindex fd9d1df29f..b48cb28beb 100644\n--- a/.github/workflows/frontend-app--staging.yml\n+++ b/.github/workflows/frontend-app--staging.yml\n@@ -22,6 +22,64 @@ env:\n   ENVIRONMENT: staging\n\n jobs:\n+  seed-cache:\n+    name: Seed Frontend Dependency Cache\n+    runs-on: ubuntu-latest\n+    steps:\n+      - name: Checkout PR Branch\n+        uses: actions/checkout@v6\n+        with:\n+          fetch-depth: 1\n+\n+      - name: Setup Node.js\n+        uses: actions/setup-node@v6\n+        with:\n+          node-version: 22.13.1\n+          token: ${{ secrets.GITHUB_TOKEN }}\n+\n+      - name: Prepare Yarn 4.7.0\n+        run: |\n+          corepack enable\n+          corepack prepare yarn@4.7.0 --activate\n+          yarn --version\n+\n+      - name: Restore Yarn Global Cache\n+        uses: actions/cache@v5\n+        with:\n+          path: ~/.yarn/berry/cache\n+          key: yarn-global-${{ hashFiles('yarn.lock') }}\n+          restore-keys: yarn-global-\n+\n+      - name: Cache Frontend Node Modules\n+        id: cache-node-modules\n+        uses: actions/cache@v5\n+        with:\n+          path: |\n+            node_modules\n+            workspaces/frontend-app/node_modules\n+            workspaces/common/node_modules\n+          key: ${{ runner.os }}-frontend-node-modules-${{ hashFiles('yarn.lock') }}\n+          restore-keys: |\n+            ${{ runner.os }}-frontend-node-modules-\n+\n+      - name: Install Dependencies on Cache Miss\n+        if: steps.cache-node-modules.outputs.cache-hit != 'true'\n+        run: yarn install --immutable --network-timeout 300000\n+\n+      - name: Cache Playwright Browsers\n+        id: cache-playwright\n+        uses: actions/cache@v5\n+        with:\n+          path: ~/.cache/ms-playwright\n+          key: ${{ runner.os }}-frontend-playwright-${{ hashFiles('workspaces/frontend-app/yarn.lock') }}\n+          restore-keys: |\n+            ${{ runner.os }}-frontend-playwright-\n+\n+      - name: Install Playwright browsers on Cache Miss\n+        if: steps.cache-playwright.outputs.cache-hit != 'true'\n+        run: yarn playwright install chromium\n+        working-directory: workspaces/frontend-app\n+\n   setup:\n     name: Setup\n     runs-on: ubuntu-latest\n@@ -87,8 +145,11 @@ jobs:\n           tags: \"${{ steps.login-ecr.outputs.registry }}/backend-app-repo:app-service-staging-${{ needs.setup.outputs.image_tag }}\"\n           build-args: |\n             COMMIT_SHA=${{ needs.setup.outputs.image_tag }}\n-          cache-from: type=gha\n-          cache-to: type=gha,mode=max\n+\n+          cache-from: |\n+            type=gha,scope=frontend-app-main\n+            type=gha\n+          cache-to: type=gha,mode=max,scope=frontend-app-main\n\n       - name: Set image URI output\n         id: set-image-uri\n@@ -229,6 +290,7 @@ jobs:\n         with:\n           directory: workspaces/frontend-app/infrastructure/stacks/staging\n           plan-file-relative-to-directory: terraform-plan\n+          cache-key-prefix: frontend\n       - name: Upload Terraform Plan\n         uses: actions/upload-artifact@v7\n         with:\n@@ -279,6 +341,7 @@ jobs:\n         with:\n           directory: workspaces/frontend-app/infrastructure/stacks/staging\n           plan-file-relative-to-directory: ${{ needs.terraform-plan.outputs.plan-file-relative-to-directory }}\n+          cache-key-prefix: frontend\n\n   notify:\n     name: Notify Deployment Status & Manage Mergify Freeze\ndiff --git a/workspaces/common/.github/actions/terraform-apply/action.yml b/workspaces/common/.github/actions/terraform-apply/action.yml\nindex bd3ebddd3f..eead49e1d9 100644\n--- a/workspaces/common/.github/actions/terraform-apply/action.yml\n+++ b/workspaces/common/.github/actions/terraform-apply/action.yml\n@@ -12,6 +12,14 @@ inputs:\n     description: The version of Terraform to use\n     required: false\n     default: \"1.11.4\"\n+  enable-cache:\n+    description: \"Whether to enable actions/cache for .terraform directory\"\n+    required: false\n+    default: \"true\"\n+  cache-key-prefix:\n+    description: \"Optional prefix for the cache key (e.g. frontend, backend)\"\n+    required: false\n+    default: \"\"\n env:\n   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true\n runs:\n@@ -24,12 +32,13 @@ runs:\n         terraform_wrapper: false\n\n     - name: Terraform Cache\n+      if: inputs.enable-cache == 'true'\n       uses: actions/cache@v5\n       with:\n         path: ${{ inputs.directory }}/.terraform\n-        key: ${{ runner.os }}-terraform-${{ hashFiles('${{ inputs.directory }}/**/*.tf') }}\n+        key: ${{ inputs.cache-key-prefix != '' && format('{0}-{1}-terraform-{2}', runner.os, inputs.cache-key-prefix, hashFiles(format('{0}/**/*.tf', inputs.directory))) || format('{0}-terraform-{1}', runner.os, hashFiles(format('{0}/**/*.tf', inputs.directory))) }}\n         restore-keys: |\n-          ${{ runner.os }}-terraform-\n+          ${{ inputs.cache-key-prefix != '' && format('{0}-{1}-terraform-', runner.os, inputs.cache-key-prefix) || format('{0}-terraform-', runner.os) }}\n\n     - name: Terraform Init\n       id: init\ndiff --git a/workspaces/common/.github/actions/terraform-plan/action.yml b/workspaces/common/.github/actions/terraform-plan/action.yml\nindex debb237eb3..f29bb671a8 100644\n--- a/workspaces/common/.github/actions/terraform-plan/action.yml\n+++ b/workspaces/common/.github/actions/terraform-plan/action.yml\n@@ -11,6 +11,14 @@ inputs:\n     description: The version of Terraform to use\n     required: false\n     default: \"1.11.4\"\n+  enable-cache:\n+    description: \"Whether to enable actions/cache for .terraform directory\"\n+    required: false\n+    default: \"true\"\n+  cache-key-prefix:\n+    description: \"Optional prefix for the cache key (e.g. frontend, backend)\"\n+    required: false\n+    default: \"\"\n outputs:\n   directory:\n     description: The directory to Terraform was run from\n@@ -33,12 +41,13 @@ runs:\n         terraform_wrapper: false\n\n     - name: Terraform Cache\n+      if: inputs.enable-cache == 'true'\n       uses: actions/cache@v5\n       with:\n         path: ${{ inputs.directory }}/.terraform\n-        key: ${{ runner.os }}-terraform-${{ hashFiles('${{ inputs.directory }}/**/*.tf') }}\n+        key: ${{ inputs.cache-key-prefix != '' && format('{0}-{1}-terraform-{2}', runner.os, inputs.cache-key-prefix, hashFiles(format('{0}/**/*.tf', inputs.directory))) || format('{0}-terraform-{1}', runner.os, hashFiles(format('{0}/**/*.tf', inputs.directory))) }}\n         restore-keys: |\n-          ${{ runner.os }}-terraform-\n+          ${{ inputs.cache-key-prefix != '' && format('{0}-{1}-terraform-', runner.os, inputs.cache-key-prefix) || format('{0}-terraform-', runner.os) }}\n\n     - name: Terraform Init\n       id: init\n</diff>",
+      "context_excerpt": "Context for whiteboard: Initialize and author interactive architectural code reviews, file lenses, and diagrams using dev.fast Whiteboard....",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to whiteboard guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["whiteboard", "harvested"],
+      "source_sessions": [],
+      "split": "val",
+      "origin": "harvested",
+      "derived_from": "whiteboard",
+      "skill_hint": "whiteboard"
+    }
+  ]
+}

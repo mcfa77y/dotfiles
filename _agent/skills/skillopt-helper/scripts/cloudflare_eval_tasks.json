@@ -1,0 +1,218 @@
+{
+  "format": "skillopt_sleep.tasks.v1",
+  "project": "/Users/joe/Projects/empo_health/remote-health-link",
+  "transcript_source": "guided_mining",
+  "n_sessions": 8,
+  "target_skill_path": "/Users/joe/dotfiles/_agent/skills/cloudflare/SKILL.md",
+  "reviewed": true,
+  "tasks": [
+    {
+      "id": "cloudflare_task_01",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "is there another way to design @app/(app)/recipes/screens/weather-curve/chart.tsx:164 so that we are not just passing arrays of react objects but perhaps adhering to best practices",
+      "context_excerpt": "Context for cloudflare: Comprehensive Cloudflare platform skill covering Workers, Pages, storage (KV, D1, R2), AI (Workers AI, Vectorize, Agents...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to cloudflare guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["cloudflare", "harvested"],
+      "source_sessions": [],
+      "split": "train",
+      "origin": "harvested",
+      "derived_from": "cloudflare",
+      "skill_hint": "cloudflare"
+    },
+    {
+      "id": "cloudflare_task_02",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "what is the command to run this project through docker?",
+      "context_excerpt": "Context for cloudflare: Comprehensive Cloudflare platform skill covering Workers, Pages, storage (KV, D1, R2), AI (Workers AI, Vectorize, Agents...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to cloudflare guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["cloudflare", "harvested"],
+      "source_sessions": [],
+      "split": "val",
+      "origin": "harvested",
+      "derived_from": "cloudflare",
+      "skill_hint": "cloudflare"
+    },
+    {
+      "id": "cloudflare_task_03",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "lets update the .env to run server on 4000 and and set postgress password to W3yyoRyBcETBDndtp27N\nPlease ask me any follow up questions that may be useful to help refine this prompt. Make the questions as an interactive prompt.",
+      "context_excerpt": "Context for cloudflare: Comprehensive Cloudflare platform skill covering Workers, Pages, storage (KV, D1, R2), AI (Workers AI, Vectorize, Agents...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to cloudflare guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["cloudflare", "harvested"],
+      "source_sessions": [],
+      "split": "train",
+      "origin": "harvested",
+      "derived_from": "cloudflare",
+      "skill_hint": "cloudflare"
+    },
+    {
+      "id": "cloudflare_task_04",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "lets use the existing db \n ✔ Image byos_next-byos-next      Built                                                                                        98.5s\n ✔ Network byos_next_byos_network Created                                                                                       0.0s\n ✔ Volume byos_next_postgres_data Created                                                                                       0.0s\n ⠋ Container byos_postgres        Creating                                                                                      0.0s\n ✘ service:postgres:1             Error response from daemon: Conflict. The container name \"/byos_postgres\" is already in u...  0.0s\nError response from daemon: Conflict. The container name \"/byos_postgres\" is already in use by container \"dc332ae42c8aa532f1d0f4def459f6b16451d0cfc7b7c32415b2c35dca9a3eb7\". You have to remove (or rename) that container to be able to reuse that name.",
+      "context_excerpt": "Context for cloudflare: Comprehensive Cloudflare platform skill covering Workers, Pages, storage (KV, D1, R2), AI (Workers AI, Vectorize, Agents...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to cloudflare guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["cloudflare", "harvested"],
+      "source_sessions": [],
+      "split": "val",
+      "origin": "harvested",
+      "derived_from": "cloudflare",
+      "skill_hint": "cloudflare"
+    },
+    {
+      "id": "cloudflare_task_05",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "lets setup cloudflare tunnel for our docker. Please ask me any follow up questions that may be useful to help refine this prompt. Make the questions as an interactive prompt.",
+      "context_excerpt": "Context for cloudflare: Comprehensive Cloudflare platform skill covering Workers, Pages, storage (KV, D1, R2), AI (Workers AI, Vectorize, Agents...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to cloudflare guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["cloudflare", "harvested"],
+      "source_sessions": [],
+      "split": "train",
+      "origin": "harvested",
+      "derived_from": "cloudflare",
+      "skill_hint": "cloudflare"
+    },
+    {
+      "id": "cloudflare_task_06",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "here is the token for cloudflare\neyJhIjoiZTdlNjBlZGQ4NjAwNTc3NGVlYTY1YmIzZGRlMTg5YTYiLCJ0IjoiZTQwMjYyZjktOWMwYi00NGQ0LTgwN2QtMDFiMThlZGMwNWUxIiwicyI6IlpHSXhPV0l4WmpVdE9EazFaQzAwWVdabUxUa3pOR1F0WXprek9HVTVZelJsWlRCaCJ9",
+      "context_excerpt": "Context for cloudflare: Comprehensive Cloudflare platform skill covering Workers, Pages, storage (KV, D1, R2), AI (Workers AI, Vectorize, Agents...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to cloudflare guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["cloudflare", "harvested"],
+      "source_sessions": [],
+      "split": "val",
+      "origin": "harvested",
+      "derived_from": "cloudflare",
+      "skill_hint": "cloudflare"
+    },
+    {
+      "id": "cloudflare_task_07",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "[Image #1, 1336x1234]  does that look right?",
+      "context_excerpt": "Context for cloudflare: Comprehensive Cloudflare platform skill covering Workers, Pages, storage (KV, D1, R2), AI (Workers AI, Vectorize, Agents...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to cloudflare guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["cloudflare", "harvested"],
+      "source_sessions": [],
+      "split": "train",
+      "origin": "harvested",
+      "derived_from": "cloudflare",
+      "skill_hint": "cloudflare"
+    },
+    {
+      "id": "cloudflare_task_08",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "lets reset my userpassword in the database",
+      "context_excerpt": "Context for cloudflare: Comprehensive Cloudflare platform skill covering Workers, Pages, storage (KV, D1, R2), AI (Workers AI, Vectorize, Agents...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to cloudflare guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["cloudflare", "harvested"],
+      "source_sessions": [],
+      "split": "val",
+      "origin": "harvested",
+      "derived_from": "cloudflare",
+      "skill_hint": "cloudflare"
+    }
+  ]
+}

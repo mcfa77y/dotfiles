@@ -1,0 +1,218 @@
+{
+  "format": "skillopt_sleep.tasks.v1",
+  "project": "/Users/joe/Projects/empo_health/remote-health-link",
+  "transcript_source": "guided_mining",
+  "n_sessions": 8,
+  "target_skill_path": "/Users/joe/dotfiles/_agent/skills/rhl-start-work/SKILL.md",
+  "reviewed": true,
+  "tasks": [
+    {
+      "id": "rhl_start_work_task_01",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "Execute rhl-start-work workflow for current task: Start planning on an existing RHL Linear ticket — fetches ticket context and creates a plan.",
+      "context_excerpt": "Context for rhl-start-work: Start planning on an existing RHL Linear ticket — fetches ticket context and creates a plan...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to rhl-start-work guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["rhl-start-work", "synthetic"],
+      "source_sessions": [],
+      "split": "train",
+      "origin": "synthetic",
+      "derived_from": "rhl-start-work",
+      "skill_hint": "rhl-start-work"
+    },
+    {
+      "id": "rhl_start_work_task_02",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "Apply rhl-start-work instructions to validate and process repository changes.",
+      "context_excerpt": "Context for rhl-start-work: Start planning on an existing RHL Linear ticket — fetches ticket context and creates a plan...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to rhl-start-work guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["rhl-start-work", "synthetic"],
+      "source_sessions": [],
+      "split": "val",
+      "origin": "synthetic",
+      "derived_from": "rhl-start-work",
+      "skill_hint": "rhl-start-work"
+    },
+    {
+      "id": "rhl_start_work_task_03",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "Run standard rhl-start-work pipeline ensuring all rules, exclusions, and constraints pass.",
+      "context_excerpt": "Context for rhl-start-work: Start planning on an existing RHL Linear ticket — fetches ticket context and creates a plan...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to rhl-start-work guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["rhl-start-work", "synthetic"],
+      "source_sessions": [],
+      "split": "train",
+      "origin": "synthetic",
+      "derived_from": "rhl-start-work",
+      "skill_hint": "rhl-start-work"
+    },
+    {
+      "id": "rhl_start_work_task_04",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "Verify code and configuration formatting according to rhl-start-work.",
+      "context_excerpt": "Context for rhl-start-work: Start planning on an existing RHL Linear ticket — fetches ticket context and creates a plan...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to rhl-start-work guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["rhl-start-work", "synthetic"],
+      "source_sessions": [],
+      "split": "val",
+      "origin": "synthetic",
+      "derived_from": "rhl-start-work",
+      "skill_hint": "rhl-start-work"
+    },
+    {
+      "id": "rhl_start_work_task_05",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "Check edge cases and enforce strict validation under rhl-start-work.",
+      "context_excerpt": "Context for rhl-start-work: Start planning on an existing RHL Linear ticket — fetches ticket context and creates a plan...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to rhl-start-work guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["rhl-start-work", "synthetic"],
+      "source_sessions": [],
+      "split": "train",
+      "origin": "synthetic",
+      "derived_from": "rhl-start-work",
+      "skill_hint": "rhl-start-work"
+    },
+    {
+      "id": "rhl_start_work_task_06",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "Perform clean execution without violating forbidden files or actions for rhl-start-work.",
+      "context_excerpt": "Context for rhl-start-work: Start planning on an existing RHL Linear ticket — fetches ticket context and creates a plan...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to rhl-start-work guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["rhl-start-work", "synthetic"],
+      "source_sessions": [],
+      "split": "val",
+      "origin": "synthetic",
+      "derived_from": "rhl-start-work",
+      "skill_hint": "rhl-start-work"
+    },
+    {
+      "id": "rhl_start_work_task_07",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "Handle repository updates adhering to all guidelines specified in rhl-start-work.",
+      "context_excerpt": "Context for rhl-start-work: Start planning on an existing RHL Linear ticket — fetches ticket context and creates a plan...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to rhl-start-work guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["rhl-start-work", "synthetic"],
+      "source_sessions": [],
+      "split": "train",
+      "origin": "synthetic",
+      "derived_from": "rhl-start-work",
+      "skill_hint": "rhl-start-work"
+    },
+    {
+      "id": "rhl_start_work_task_08",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "Validate task input and execute required sequence according to rhl-start-work.",
+      "context_excerpt": "Context for rhl-start-work: Start planning on an existing RHL Linear ticket — fetches ticket context and creates a plan...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to rhl-start-work guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["rhl-start-work", "synthetic"],
+      "source_sessions": [],
+      "split": "val",
+      "origin": "synthetic",
+      "derived_from": "rhl-start-work",
+      "skill_hint": "rhl-start-work"
+    }
+  ]
+}

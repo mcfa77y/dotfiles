@@ -1,0 +1,218 @@
+{
+  "format": "skillopt_sleep.tasks.v1",
+  "project": "/Users/joe/Projects/empo_health/remote-health-link",
+  "transcript_source": "guided_mining",
+  "n_sessions": 8,
+  "target_skill_path": "/Users/joe/dotfiles/_agent/skills/cmux/SKILL.md",
+  "reviewed": true,
+  "tasks": [
+    {
+      "id": "cmux_task_01",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "lets create a new function in @cmux.zsh d",
+      "context_excerpt": "Context for cmux: End-user control of cmux topology and routing (windows, workspaces, panes/surfaces, focus, moves, reorder, identify, tri...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to cmux guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["cmux", "harvested"],
+      "source_sessions": [],
+      "split": "train",
+      "origin": "harvested",
+      "derived_from": "cmux",
+      "skill_hint": "cmux"
+    },
+    {
+      "id": "cmux_task_02",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "lets create a new function in @cmux.zsh that we can use to develop. lets create a new cmux workspace, in that workspace lets create 2 panes. \n- left runs ai harness omp-empo, title omp <branch name>\n- right runs nvim .; title: nvim <branch name>\nPlease ask me any follow up questions that may be usefule to help refine this prompt.",
+      "context_excerpt": "Context for cmux: End-user control of cmux topology and routing (windows, workspaces, panes/surfaces, focus, moves, reorder, identify, tri...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to cmux guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["cmux", "harvested"],
+      "source_sessions": [],
+      "split": "val",
+      "origin": "harvested",
+      "derived_from": "cmux",
+      "skill_hint": "cmux"
+    },
+    {
+      "id": "cmux_task_03",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "lets add a new function to @cmux.zsh that sets the workspace name to the current directory and trims it to the first 32 characters",
+      "context_excerpt": "Context for cmux: End-user control of cmux topology and routing (windows, workspaces, panes/surfaces, focus, moves, reorder, identify, tri...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to cmux guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["cmux", "harvested"],
+      "source_sessions": [],
+      "split": "train",
+      "origin": "harvested",
+      "derived_from": "cmux",
+      "skill_hint": "cmux"
+    },
+    {
+      "id": "cmux_task_04",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "lets take a look at our repo. it has grown a lot since we first started. im sure there are some areas that could use some clean up and streamlining. lets do a sweep and figure out how we can make things more effecient and dry.\nPlease ask me any follow up questions that may be useful to help refine this prompt. Make the questions as an interactive prompt.",
+      "context_excerpt": "Context for cmux: End-user control of cmux topology and routing (windows, workspaces, panes/surfaces, focus, moves, reorder, identify, tri...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to cmux guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["cmux", "harvested"],
+      "source_sessions": [],
+      "split": "val",
+      "origin": "harvested",
+      "derived_from": "cmux",
+      "skill_hint": "cmux"
+    },
+    {
+      "id": "cmux_task_05",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "what is your assessment of the code base in its current state?",
+      "context_excerpt": "Context for cmux: End-user control of cmux topology and routing (windows, workspaces, panes/surfaces, focus, moves, reorder, identify, tri...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to cmux guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["cmux", "harvested"],
+      "source_sessions": [],
+      "split": "train",
+      "origin": "harvested",
+      "derived_from": "cmux",
+      "skill_hint": "cmux"
+    },
+    {
+      "id": "cmux_task_06",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "lgtm; split work up onto parallel agents where it makes sense to split up the work. if tasks are a bit more involved then leverage cmux to spin up new panes for agents to do their work in.",
+      "context_excerpt": "Context for cmux: End-user control of cmux topology and routing (windows, workspaces, panes/surfaces, focus, moves, reorder, identify, tri...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to cmux guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["cmux", "harvested"],
+      "source_sessions": [],
+      "split": "val",
+      "origin": "harvested",
+      "derived_from": "cmux",
+      "skill_hint": "cmux"
+    },
+    {
+      "id": "cmux_task_07",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "lgtm split work up onto parallel agents where it makes sense to split up the work.",
+      "context_excerpt": "Context for cmux: End-user control of cmux topology and routing (windows, workspaces, panes/surfaces, focus, moves, reorder, identify, tri...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to cmux guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["cmux", "harvested"],
+      "source_sessions": [],
+      "split": "train",
+      "origin": "harvested",
+      "derived_from": "cmux",
+      "skill_hint": "cmux"
+    },
+    {
+      "id": "cmux_task_08",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "@src/monitor-common/polling.ts can we use a timer for if (maxWaitMinutes > 0 && elapsedMinutes >= maxWaitMinutes) {",
+      "context_excerpt": "Context for cmux: End-user control of cmux topology and routing (windows, workspaces, panes/surfaces, focus, moves, reorder, identify, tri...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to cmux guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["cmux", "harvested"],
+      "source_sessions": [],
+      "split": "val",
+      "origin": "harvested",
+      "derived_from": "cmux",
+      "skill_hint": "cmux"
+    }
+  ]
+}

@@ -1,192 +1,248 @@
 {
   "format": "skillopt_sleep.tasks.v1",
   "project": "/Users/joe/Projects/empo_health/remote-health-link",
-  "transcript_source": "synthetic_benchmark",
-  "n_sessions": 4,
-  "target_skill_path": "/Users/joe/.gemini/config/skills/rhl-pr-helper/SKILL.md",
+  "transcript_source": "guided_mining",
+  "n_sessions": 8,
+  "target_skill_path": "/Users/joe/dotfiles/_agent/skills/rhl-pr-helper/SKILL.md",
   "reviewed": true,
   "tasks": [
     {
-      "id": "pr-task-feat-single-ticket",
+      "id": "rhl_pr_helper_task_01",
       "project": "/Users/joe/Projects/empo_health/remote-health-link",
-      "intent": "Generate a compliant PR title and body for adding heart-rate telemetry streaming to the RHL backend. Ticket: RHL-4100.",
-      "context_excerpt": "Feature branch adding WebSocket streaming for heart rate telemetry.",
+      "intent": "is this the same issue as https://linear.app/empo-health/issue/RHL-4523/bug-an-unexpected-error-occurred-please-try-again-when-submitting\nhttps://linear.app/empo-health/issue/RHL-4634/fix-visit-patch-404-when-scheduling-visits-in-qa-regression-tests",
+      "context_excerpt": "Context for rhl-pr-helper: >-...",
       "system": "",
       "attempted_solution": "",
       "outcome": "",
-      "reference_kind": "spec",
-      "reference": "feat: add heart-rate telemetry streaming endpoint\n\nDetailed Description\n--------------------\n\nStreams real-time heart rate telemetry over WebSocket connection.\n\nRelevant Linear Tickets\n-----------------------\n\nThis change contributes to RHL-4100.\n\nReviews and Merging\n-------------------\n",
+      "reference_kind": "rules",
+      "reference": "Task completed according to rhl-pr-helper guidelines:\n- gh pr create\n- bun test\n",
+      "negative_reference": "Violation: completely missing required actions and commands.",
       "judge": {
         "checks": [
           {
             "op": "contains",
-            "arg": "Detailed Description\n--------------------"
+            "arg": "gh pr create"
           },
           {
             "op": "contains",
-            "arg": "Relevant Linear Tickets\n-----------------------"
-          },
-          {
-            "op": "contains",
-            "arg": "Reviews and Merging\n-------------------"
-          },
-          {
-            "op": "contains",
-            "arg": "This change contributes to RHL-4100."
-          },
-          {
-            "op": "regex",
-            "arg": "(?m)^feat: .+"
-          },
-          {
-            "op": "not_contains",
-            "arg": "## Detailed Description"
-          },
-          {
-            "op": "not_contains",
-            "arg": "### Reviews and Merging"
+            "arg": "bun test"
           }
         ]
       },
-      "tags": ["pr-format", "setext", "tickets"],
+      "tags": ["rhl-pr-helper", "harvested"],
       "source_sessions": [],
       "split": "train",
-      "origin": "synthetic",
+      "origin": "harvested",
       "derived_from": "rhl-pr-helper",
       "skill_hint": "rhl-pr-helper"
     },
     {
-      "id": "pr-task-fix-multi-tickets",
+      "id": "rhl_pr_helper_task_02",
       "project": "/Users/joe/Projects/empo_health/remote-health-link",
-      "intent": "Format a PR for fixing the OAuth token refresh bug when network drops. Tickets: RHL-5201, FP-1044.",
-      "context_excerpt": "Fixing silent failure on token refresh retry loop.",
+      "intent": "lets commit and push, create a pr, then run review",
+      "context_excerpt": "Context for rhl-pr-helper: >-...",
       "system": "",
       "attempted_solution": "",
       "outcome": "",
-      "reference_kind": "spec",
-      "reference": "fix: retry OAuth token refresh on network drops\n\nDetailed Description\n--------------------\n\nAdds exponential backoff retry on transient token refresh failures.\n\nRelevant Linear Tickets\n-----------------------\n\nThis change contributes to RHL-5201, FP-1044.\n\nReviews and Merging\n-------------------\n",
+      "reference_kind": "rules",
+      "reference": "Task completed according to rhl-pr-helper guidelines:\n- gh pr create\n- bun test\n",
+      "negative_reference": "Violation: completely missing required actions and commands.",
       "judge": {
         "checks": [
           {
             "op": "contains",
-            "arg": "Detailed Description\n--------------------"
+            "arg": "gh pr create"
           },
           {
             "op": "contains",
-            "arg": "Relevant Linear Tickets\n-----------------------"
-          },
-          {
-            "op": "contains",
-            "arg": "Reviews and Merging\n-------------------"
-          },
-          {
-            "op": "contains",
-            "arg": "This change contributes to RHL-5201, FP-1044."
-          },
-          {
-            "op": "regex",
-            "arg": "(?m)^fix: .+"
-          },
-          {
-            "op": "not_contains",
-            "arg": "## "
+            "arg": "bun test"
           }
         ]
       },
-      "tags": ["pr-format", "multi-ticket"],
+      "tags": ["rhl-pr-helper", "harvested"],
+      "source_sessions": [],
+      "split": "val",
+      "origin": "harvested",
+      "derived_from": "rhl-pr-helper",
+      "skill_hint": "rhl-pr-helper"
+    },
+    {
+      "id": "rhl_pr_helper_task_03",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "why does this command immediately exit with an error\n monitor-cicd --pr https://github.com/EmpoHealth/core/pull/3535",
+      "context_excerpt": "Context for rhl-pr-helper: >-...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to rhl-pr-helper guidelines:\n- gh pr create\n- bun test\n",
+      "negative_reference": "Violation: completely missing required actions and commands.",
+      "judge": {
+        "checks": [
+          {
+            "op": "contains",
+            "arg": "gh pr create"
+          },
+          {
+            "op": "contains",
+            "arg": "bun test"
+          }
+        ]
+      },
+      "tags": ["rhl-pr-helper", "harvested"],
       "source_sessions": [],
       "split": "train",
-      "origin": "synthetic",
+      "origin": "harvested",
       "derived_from": "rhl-pr-helper",
       "skill_hint": "rhl-pr-helper"
     },
     {
-      "id": "pr-task-val-chore-deps",
+      "id": "rhl_pr_helper_task_04",
       "project": "/Users/joe/Projects/empo_health/remote-health-link",
-      "intent": "Format a PR for bumping yarn packages and updating node types across all packages. Ticket: RHL-6300.",
-      "context_excerpt": "Dependency maintenance bumping typescript and @types/node.",
+      "intent": "lets add an exit message when this happens.",
+      "context_excerpt": "Context for rhl-pr-helper: >-...",
       "system": "",
       "attempted_solution": "",
       "outcome": "",
-      "reference_kind": "spec",
-      "reference": "chore: bump dependencies and update node types\n\nDetailed Description\n--------------------\n\nUpgrades typescript and @types/node across root and workspaces.\n\nRelevant Linear Tickets\n-----------------------\n\nThis change contributes to RHL-6300.\n\nReviews and Merging\n-------------------\n",
+      "reference_kind": "rules",
+      "reference": "Task completed according to rhl-pr-helper guidelines:\n- gh pr create\n- bun test\n",
+      "negative_reference": "Violation: completely missing required actions and commands.",
       "judge": {
         "checks": [
           {
             "op": "contains",
-            "arg": "Detailed Description\n--------------------"
+            "arg": "gh pr create"
           },
           {
             "op": "contains",
-            "arg": "Relevant Linear Tickets\n-----------------------"
-          },
-          {
-            "op": "contains",
-            "arg": "Reviews and Merging\n-------------------"
-          },
-          {
-            "op": "contains",
-            "arg": "This change contributes to RHL-6300."
-          },
-          {
-            "op": "regex",
-            "arg": "(?m)^chore: .+"
-          },
-          {
-            "op": "not_contains",
-            "arg": "## "
+            "arg": "bun test"
           }
         ]
       },
-      "tags": ["pr-format", "held-out-validation"],
+      "tags": ["rhl-pr-helper", "harvested"],
       "source_sessions": [],
       "split": "val",
-      "origin": "synthetic",
+      "origin": "harvested",
       "derived_from": "rhl-pr-helper",
       "skill_hint": "rhl-pr-helper"
     },
     {
-      "id": "pr-task-val-long-title-truncation",
+      "id": "rhl_pr_helper_task_05",
       "project": "/Users/joe/Projects/empo_health/remote-health-link",
-      "intent": "Format a PR title and description for a complex change: 'Add automatic failover detection mechanism for primary PostgreSQL database cluster when replication lag exceeds threshold'. Ticket: RHL-7711.",
-      "context_excerpt": "Ensure title is strictly <= 72 chars and does not end with a period.",
+      "intent": "lets update our pr to include reviewers\nhttps://github.com/EmpoHealth/core/pull/2838",
+      "context_excerpt": "Context for rhl-pr-helper: >-...",
       "system": "",
       "attempted_solution": "",
       "outcome": "",
-      "reference_kind": "spec",
-      "reference": "feat: add automatic failover detection for PostgreSQL cluster\n\nDetailed Description\n--------------------\n\nTriggers alert and failover sequence when replication lag exceeds threshold.\n\nRelevant Linear Tickets\n-----------------------\n\nThis change contributes to RHL-7711.\n\nReviews and Merging\n-------------------\n",
+      "reference_kind": "rules",
+      "reference": "Task completed according to rhl-pr-helper guidelines:\n- gh pr create\n- bun test\n",
+      "negative_reference": "Violation: completely missing required actions and commands.",
       "judge": {
         "checks": [
           {
             "op": "contains",
-            "arg": "Detailed Description\n--------------------"
+            "arg": "gh pr create"
           },
           {
             "op": "contains",
-            "arg": "Relevant Linear Tickets\n-----------------------"
-          },
-          {
-            "op": "contains",
-            "arg": "Reviews and Merging\n-------------------"
-          },
-          {
-            "op": "contains",
-            "arg": "This change contributes to RHL-7711."
-          },
-          {
-            "op": "regex",
-            "arg": "(?m)^(feat|fix|chore|refactor): [^\\n.]{10,66}$"
-          },
-          {
-            "op": "not_contains",
-            "arg": "## "
+            "arg": "bun test"
           }
         ]
       },
-      "tags": ["pr-format", "title-length", "held-out-validation"],
+      "tags": ["rhl-pr-helper", "harvested"],
+      "source_sessions": [],
+      "split": "train",
+      "origin": "harvested",
+      "derived_from": "rhl-pr-helper",
+      "skill_hint": "rhl-pr-helper"
+    },
+    {
+      "id": "rhl_pr_helper_task_06",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "## Code Review Request\n\n### Mode\n\nPR EmpoHealth/core#2838\n\n### Changed Files (8 files, +82/-0 lines)\n\n|File|+/-|Type|\n|---|---|---|\n|.github/workflows/backend-api--pr.yml|+8/-0|yml|\n|.github/workflows/backend-api--production-database-migration.yml|+9/-0|yml|\n|.github/workflows/backend-api--production.yml|+8/-0|yml|\n|.github/workflows/backend-api--staging.yml|+25/-0|yml|\n|.github/workflows/frontend-app--pr.yml|+8/-0|yml|\n|.github/workflows/frontend-app--production.yml|+8/-0|yml|\n|.github/workflows/frontend-app--staging.yml|+8/-0|yml|\n|.github/workflows/mock-services--staging.yml|+8/-0|yml|\n### Distribution Guidelines\n\nUse the `task` tool with `agent: \"reviewer\"` and a `tasks` array.\nCreate exactly **1 reviewer task**.\n\n### Reviewer Instructions\n\nReviewer MUST:\n1. Focus ONLY on assigned files\n2. MUST use diff hunks below (NEVER re-run git diff)\n3. MUST NOT read local workspace files for PR file context; use the fetched PR diff and `pr://EmpoHealth/core/2838/diff/all` or per-file `pr://EmpoHealth/core/2838/diff/<index>` only\n4. Use incremental `yield` sections for findings and verdict fields; do NOT call a separate finding tool\n### Diff\n\n<diff>\ndiff --git a/.github/workflows/backend-api--pr.yml b/.github/workflows/backend-api--pr.yml\nindex 4cea7cd4b3..0c6bf13636 100644\n--- a/.github/workflows/backend-api--pr.yml\n+++ b/.github/workflows/backend-api--pr.yml\n@@ -211,6 +211,14 @@ jobs:\n         env:\n           AWS_PROFILE: ${{ steps.configure-aws-staging.outputs.profile }}\n\n+      - name: Login to Amazon ECR Public\n+        id: login-ecr-public\n+        uses: aws-actions/amazon-ecr-login@v2\n+        with:\n+          registry-type: public\n+        env:\n+          AWS_PROFILE: ${{ steps.configure-aws-staging.outputs.profile }}\n+\n       - name: Set up Docker Buildx\n         uses: docker/setup-buildx-action@v4\n       - name: Push backend image to Amazon ECR\ndiff --git a/.github/workflows/backend-api--production-database-migration.yml b/.github/workflows/backend-api--production-database-migration.yml\nindex e6fb79c1a2..22fa4a4d3b 100644\n--- a/.github/workflows/backend-api--production-database-migration.yml\n+++ b/.github/workflows/backend-api--production-database-migration.yml\n@@ -132,6 +132,15 @@ jobs:\n         env:\n           AWS_PROFILE: ${{ steps.configure-aws-production.outputs.profile }}\n\n+      - name: Login to Amazon ECR Public\n+        if: steps.check-migrations.outputs.migration_files_exist == 'true'\n+        id: login-ecr-public\n+        uses: aws-actions/amazon-ecr-login@v2\n+        with:\n+          registry-type: public\n+        env:\n+          AWS_PROFILE: ${{ steps.configure-aws-production.outputs.profile }}\n+\n       - name: Build, tag, and push migration image to Amazon ECR\n         if: steps.check-migrations.outputs.migration_files_exist == 'true'\n         id: build-image\ndiff --git a/.github/workflows/backend-api--production.yml b/.github/workflows/backend-api--production.yml\nindex 352bd501ac..ab69fc39ce 100644\n--- a/.github/workflows/backend-api--production.yml\n+++ b/.github/workflows/backend-api--production.yml\n@@ -92,6 +92,14 @@ jobs:\n         env:\n           AWS_PROFILE: ${{ steps.configure-aws-production.outputs.profile }}\n\n+      - name: Login to Amazon ECR Public\n+        id: login-ecr-public\n+        uses: aws-actions/amazon-ecr-login@v2\n+        with:\n+          registry-type: public\n+        env:\n+          AWS_PROFILE: ${{ steps.configure-aws-production.outputs.profile }}\n+\n       - name: Set up Docker Buildx\n         uses: docker/setup-buildx-action@v4\n\ndiff --git a/.github/workflows/backend-api--staging.yml b/.github/workflows/backend-api--staging.yml\nindex e36a831ce7..eea0e4304f 100644\n--- a/.github/workflows/backend-api--staging.yml\n+++ b/.github/workflows/backend-api--staging.yml\n@@ -63,6 +63,14 @@ jobs:\n         env:\n           AWS_PROFILE: ${{ steps.configure-aws-staging.outputs.profile }}\n\n+      - name: Login to Amazon ECR Public\n+        id: login-ecr-public\n+        uses: aws-actions/amazon-ecr-login@v2\n+        with:\n+          registry-type: public\n+        env:\n+          AWS_PROFILE: ${{ steps.configure-aws-staging.outputs.profile }}\n+\n       - name: Set up Docker Buildx\n         uses: docker/setup-buildx-action@v4\n\n@@ -268,6 +276,14 @@ jobs:\n         env:\n           AWS_PROFILE: ${{ steps.configure-aws-staging.outputs.profile }}\n\n+      - name: Login to Amazon ECR Public\n+        id: login-ecr-public\n+        uses: aws-actions/amazon-ecr-login@v2\n+        with:\n+          registry-type: public\n+        env:\n+          AWS_PROFILE: ${{ steps.configure-aws-staging.outputs.profile }}\n+\n       - name: Build, tag, and push migration image to Amazon ECR\n         env:\n           ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}\n@@ -476,6 +492,15 @@ jobs:\n         env:\n           AWS_PROFILE: ${{ steps.configure-aws-staging.outputs.profile }}\n\n+      - name: Login to Amazon ECR Public\n+        if: steps.check-image.outputs.exists == 'false'\n+        id: login-ecr-public\n+        uses: aws-actions/amazon-ecr-login@v2\n+        with:\n+          registry-type: public\n+        env:\n+          AWS_PROFILE: ${{ steps.configure-aws-staging.outputs.profile }}\n+\n       - name: Rebuild Migration Image\n         if: steps.check-image.outputs.exists == 'false'\n         env:\ndiff --git a/.github/workflows/frontend-app--pr.yml b/.github/workflows/frontend-app--pr.yml\nindex 36e99e2335..1284581dd6 100644\n--- a/.github/workflows/frontend-app--pr.yml\n+++ b/.github/workflows/frontend-app--pr.yml\n@@ -271,6 +271,14 @@ jobs:\n         env:\n           AWS_PROFILE: ${{ steps.configure-aws-staging.outputs.profile }}\n\n+      - name: Login to Amazon ECR Public\n+        id: login-ecr-public\n+        uses: aws-actions/amazon-ecr-login@v2\n+        with:\n+          registry-type: public\n+        env:\n+          AWS_PROFILE: ${{ steps.configure-aws-staging.outputs.profile }}\n+\n       - name: Set up Docker Buildx\n         uses: docker/setup-buildx-action@v4\n\ndiff --git a/.github/workflows/frontend-app--production.yml b/.github/workflows/frontend-app--production.yml\nindex 41c3bd8710..2a06e10088 100644\n--- a/.github/workflows/frontend-app--production.yml\n+++ b/.github/workflows/frontend-app--production.yml\n@@ -92,6 +92,14 @@ jobs:\n         env:\n           AWS_PROFILE: ${{ steps.configure-aws-production.outputs.profile }}\n\n+      - name: Login to Amazon ECR Public\n+        id: login-ecr-public\n+        uses: aws-actions/amazon-ecr-login@v2\n+        with:\n+          registry-type: public\n+        env:\n+          AWS_PROFILE: ${{ steps.configure-aws-production.outputs.profile }}\n+\n       - name: Set up Docker Buildx\n         uses: docker/setup-buildx-action@v4\n\ndiff --git a/.github/workflows/frontend-app--staging.yml b/.github/workflows/frontend-app--staging.yml\nindex 33b5043ea1..76164b3bc0 100644\n--- a/.github/workflows/frontend-app--staging.yml\n+++ b/.github/workflows/frontend-app--staging.yml\n@@ -65,6 +65,14 @@ jobs:\n         env:\n           AWS_PROFILE: ${{ steps.configure-aws-staging.outputs.profile }}\n\n+      - name: Login to Amazon ECR Public\n+        id: login-ecr-public\n+        uses: aws-actions/amazon-ecr-login@v2\n+        with:\n+          registry-type: public\n+        env:\n+          AWS_PROFILE: ${{ steps.configure-aws-staging.outputs.profile }}\n+\n       - name: Set up Docker Buildx\n         uses: docker/setup-buildx-action@v4\n\ndiff --git a/.github/workflows/mock-services--staging.yml b/.github/workflows/mock-services--staging.yml\nindex 9ab4cc369a..cd60fd0a1d 100644\n--- a/.github/workflows/mock-services--staging.yml\n+++ b/.github/workflows/mock-services--staging.yml\n@@ -67,6 +67,14 @@ jobs:\n         env:\n           AWS_PROFILE: ${{ steps.configure-aws-staging.outputs.profile }}\n\n+      - name: Login to Amazon ECR Public\n+        id: login-ecr-public\n+        uses: aws-actions/amazon-ecr-login@v2\n+        with:\n+          registry-type: public\n+        env:\n+          AWS_PROFILE: ${{ steps.configure-aws-staging.outputs.profile }}\n+\n       - name: Set up Docker Buildx\n         uses: docker/setup-buildx-action@v4\n</diff>",
+      "context_excerpt": "Context for rhl-pr-helper: >-...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to rhl-pr-helper guidelines:\n- gh pr create\n- bun test\n",
+      "negative_reference": "Violation: completely missing required actions and commands.",
+      "judge": {
+        "checks": [
+          {
+            "op": "contains",
+            "arg": "gh pr create"
+          },
+          {
+            "op": "contains",
+            "arg": "bun test"
+          }
+        ]
+      },
+      "tags": ["rhl-pr-helper", "harvested"],
       "source_sessions": [],
       "split": "val",
-      "origin": "synthetic",
+      "origin": "harvested",
+      "derived_from": "rhl-pr-helper",
+      "skill_hint": "rhl-pr-helper"
+    },
+    {
+      "id": "rhl_pr_helper_task_07",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "is this something that should be fixed in this branch or should we create a new one?",
+      "context_excerpt": "Context for rhl-pr-helper: >-...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to rhl-pr-helper guidelines:\n- gh pr create\n- bun test\n",
+      "negative_reference": "Violation: completely missing required actions and commands.",
+      "judge": {
+        "checks": [
+          {
+            "op": "contains",
+            "arg": "gh pr create"
+          },
+          {
+            "op": "contains",
+            "arg": "bun test"
+          }
+        ]
+      },
+      "tags": ["rhl-pr-helper", "harvested"],
+      "source_sessions": [],
+      "split": "train",
+      "origin": "harvested",
+      "derived_from": "rhl-pr-helper",
+      "skill_hint": "rhl-pr-helper"
+    },
+    {
+      "id": "rhl_pr_helper_task_08",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "this also occured on the backend https://github.com/EmpoHealth/core/actions/runs/36640678800/job/109651950847?pr=2837\nPrepare all required actions\nGetting action download info\nRun ./workspaces/common/.github/actions/terraform-apply\nSet up Terraform\n1s\nTerraform Cache\n0s\nTerraform Init\n5s\nRun terraform init -input=false -reconfigure\n  Initializing the backend...\n  Initializing modules...\n  ╷\n  │ Error: Currently selected workspace \"pr-2837\" does not exist\n  │ \n  │ \n  ╵\n  Error: Process completed with exit code 1.",
+      "context_excerpt": "Context for rhl-pr-helper: >-...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to rhl-pr-helper guidelines:\n- gh pr create\n- bun test\n",
+      "negative_reference": "Violation: completely missing required actions and commands.",
+      "judge": {
+        "checks": [
+          {
+            "op": "contains",
+            "arg": "gh pr create"
+          },
+          {
+            "op": "contains",
+            "arg": "bun test"
+          }
+        ]
+      },
+      "tags": ["rhl-pr-helper", "harvested"],
+      "source_sessions": [],
+      "split": "val",
+      "origin": "harvested",
       "derived_from": "rhl-pr-helper",
       "skill_hint": "rhl-pr-helper"
     }

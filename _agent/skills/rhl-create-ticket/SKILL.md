@@ -12,7 +12,8 @@ Use this skill to create a ticket for changes you have already staged in git.
 1. **Verify repository**: Confirm that the git remote matches `https://github.com/EmpoHealth/core` (or its SSH equivalent `git@github.com:EmpoHealth/core.git`). Abort if not inside this repository.
 2. **Verify Staged Changes**: Run `git diff --cached --stat`. Abort if nothing is staged.
 3. **Generate Content**: Read `git diff --cached` and write a title and detailed description to a temporary markdown file (e.g. `docs/staged-changes-desc.md`).
-4. **Create Linear Ticket**:
+4. **Check for Existing Ticket**: Query `mcp__linear_list_issues` with keywords from the title or branch to verify an issue does not already exist. If an active ticket already covers this work, reuse its identifier and skip creation.
+5. **Create Linear Ticket** (if no existing ticket found):
    Read the temporary description file, then call `mcp__linear_save_issue` using the IDs from the `## Linear IDs` section. The `description` field accepts literal Markdown newlines.
 
    ```json
@@ -34,12 +35,12 @@ Use this skill to create a ticket for changes you have already staged in git.
      --assignee "Joe Lau" --state "In Progress" \
      --description-file "<Path to file>" --no-interactive
    ```
-5. **Stash Changes**: `git stash push --staged -m "stashed-for-<linear-issue>"`
-6. **Create Worktree**: Lower-case the issue ID and run:
+6. **Stash Changes**: `git stash push --staged -m "stashed-for-<linear-issue>"`
+7. **Create Worktree**: Lower-case the issue ID and run:
    ```bash
    wt switch --create <lowercase-ticket-id>
    ```
-7. **Apply Stash**: Switch `Cwd` to the new worktree and run `git stash pop`.
+8. **Apply Stash**: Switch `Cwd` to the new worktree and run `git stash pop`.
 
 ## Linear IDs
 

@@ -48,6 +48,8 @@ def main():
         cmd.extend(["--skill", args.skill])
     if args.include_common:
         cmd.append("--include-common")
+    if args.auto_adopt:
+        cmd.append("--auto-adopt")
 
     print(f"[{datetime.datetime.now().isoformat()}] Starting nightly SkillOpt consolidation...")
     print(f"Log output: {log_file}")

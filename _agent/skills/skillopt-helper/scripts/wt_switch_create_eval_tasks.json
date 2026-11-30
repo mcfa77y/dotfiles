@@ -2,7 +2,7 @@
   "format": "skillopt_sleep.tasks.v1",
   "project": "/Users/joe/Projects/empo_health/remote-health-link",
   "transcript_source": "guided_mining",
-  "n_sessions": 4,
+  "n_sessions": 8,
   "target_skill_path": "/Users/joe/dotfiles/_agent/skills/wt-switch-create/SKILL.md",
   "reviewed": true,
   "tasks": [
@@ -15,7 +15,8 @@
       "attempted_solution": "",
       "outcome": "",
       "reference_kind": "rules",
-      "reference": "",
+      "reference": "Task completed according to wt-switch-create guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
       "judge": {
         "checks": [
           {
@@ -40,7 +41,8 @@
       "attempted_solution": "",
       "outcome": "",
       "reference_kind": "rules",
-      "reference": "",
+      "reference": "Task completed according to wt-switch-create guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
       "judge": {
         "checks": [
           {
@@ -65,7 +67,8 @@
       "attempted_solution": "",
       "outcome": "",
       "reference_kind": "rules",
-      "reference": "",
+      "reference": "Task completed according to wt-switch-create guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
       "judge": {
         "checks": [
           {
@@ -90,7 +93,112 @@
       "attempted_solution": "",
       "outcome": "",
       "reference_kind": "rules",
-      "reference": "",
+      "reference": "Task completed according to wt-switch-create guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["wt-switch-create", "harvested"],
+      "source_sessions": [],
+      "split": "val",
+      "origin": "harvested",
+      "derived_from": "wt-switch-create",
+      "skill_hint": "wt-switch-create"
+    },
+    {
+      "id": "wt_switch_create_task_05",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "you may need to run yarn install",
+      "context_excerpt": "Context for wt-switch-create: Create a new worktrunk worktree (optionally in another repo) and switch this session's working directory into it. Use wh...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to wt-switch-create guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["wt-switch-create", "harvested"],
+      "source_sessions": [],
+      "split": "train",
+      "origin": "harvested",
+      "derived_from": "wt-switch-create",
+      "skill_hint": "wt-switch-create"
+    },
+    {
+      "id": "wt_switch_create_task_06",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "how couls dwe bet mitigate the mock drift? would it make sense to spin up an ephemeral mock service similar to how we do it for backend and frontend or are there other ideas that would align with best practices",
+      "context_excerpt": "Context for wt-switch-create: Create a new worktrunk worktree (optionally in another repo) and switch this session's working directory into it. Use wh...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to wt-switch-create guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["wt-switch-create", "harvested"],
+      "source_sessions": [],
+      "split": "val",
+      "origin": "harvested",
+      "derived_from": "wt-switch-create",
+      "skill_hint": "wt-switch-create"
+    },
+    {
+      "id": "wt_switch_create_task_07",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "lets continue our todo tasks",
+      "context_excerpt": "Context for wt-switch-create: Create a new worktrunk worktree (optionally in another repo) and switch this session's working directory into it. Use wh...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to wt-switch-create guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["wt-switch-create", "harvested"],
+      "source_sessions": [],
+      "split": "train",
+      "origin": "harvested",
+      "derived_from": "wt-switch-create",
+      "skill_hint": "wt-switch-create"
+    },
+    {
+      "id": "wt_switch_create_task_08",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "are there any optimizations that we should implement to ensure that deploying the ephemeral mock services is quick\nsimilar to the work done for FE and BE  ( see previous perf prs  )",
+      "context_excerpt": "Context for wt-switch-create: Create a new worktrunk worktree (optionally in another repo) and switch this session's working directory into it. Use wh...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to wt-switch-create guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
       "judge": {
         "checks": [
           {

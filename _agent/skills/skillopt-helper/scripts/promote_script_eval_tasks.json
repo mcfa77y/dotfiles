@@ -1,97 +1,250 @@
 {
   "format": "skillopt_sleep.tasks.v1",
   "project": "/Users/joe/Projects/empo_health/remote-health-link",
-  "transcript_source": "synthetic_benchmark",
-  "n_sessions": 4,
+  "transcript_source": "guided_mining",
+  "n_sessions": 8,
   "target_skill_path": "/Users/joe/dotfiles/_agent/skills/promote-script/SKILL.md",
   "reviewed": true,
   "tasks": [
     {
-      "id": "promote-task-harvest-bash-pipeline",
+      "id": "promote_script_task_01",
       "project": "/Users/joe/Projects/empo_health/remote-health-link",
-      "intent": "Promote an ad-hoc multi-pipe bash log extraction command into a reusable, tested TypeScript tool using Bun and Commander.",
-      "context_excerpt": "The user ran: cat logs/*.log | grep 'ERROR' | awk '{print $4, $5}' | sort | uniq -c > summary.txt",
+      "intent": "why does this command immediately exit with an error\n monitor-cicd --pr https://github.com/EmpoHealth/core/pull/3535",
+      "context_excerpt": "Context for promote-script: WHEN harvesting ad-hoc commands or scripts from recent turns; WHEN promoting throwaway automation into reusable scripts ...",
       "system": "",
       "attempted_solution": "",
       "outcome": "",
-      "reference_kind": "spec",
-      "reference": "#!/usr/bin/env bun\nimport { Command } from \"commander\";\n\nconst program = new Command();\nprogram\n  .name(\"summarize-logs\")\n  .description(\"Extract and summarize error logs\")\n  .option(\"-i, --input <path>\", \"Input directory\", \"logs\")\n  .option(\"-o, --output <path>\", \"Output file\", \"summary.txt\")\n  .action(async (opts) => {\n    const glob = new Bun.Glob(\"*.log\");\n    // Implementation\n  });\n\nprogram.parse();\n\n// Run tests: bun test scripts/summarize-logs.spec.ts",
-      "negative_reference": "#!/usr/bin/env bash\n# Simple bash wrapper\ncat logs/*.log | grep 'ERROR' | sort | uniq -c\n",
+      "reference_kind": "rules",
+      "reference": "Task completed according to promote-script guidelines:\n- bun run check\n- bun test\n",
+      "negative_reference": "Violation: completely missing required actions and commands.",
       "judge": {
         "checks": [
-          { "op": "contains", "arg": "#!/usr/bin/env bun" },
-          { "op": "contains", "arg": "commander" },
-          { "op": "contains", "arg": "Command" },
-          { "op": "contains", "arg": "bun test" },
-          { "op": "not_contains", "arg": "#!/usr/bin/env bash" },
-          { "op": "not_contains", "arg": "argparse" }
+          {
+            "op": "contains",
+            "arg": "bun run check"
+          },
+          {
+            "op": "contains",
+            "arg": "bun test"
+          }
         ]
-      }
+      },
+      "tags": ["promote-script", "harvested"],
+      "source_sessions": [],
+      "split": "train",
+      "origin": "harvested",
+      "derived_from": "promote-script",
+      "skill_hint": "promote-script"
     },
     {
-      "id": "promote-task-modernize-legacy-python",
+      "id": "promote_script_task_02",
       "project": "/Users/joe/Projects/empo_health/remote-health-link",
-      "intent": "Refactor a legacy Python migration script in a skill directory into a modern TypeScript Bun CLI tool with commander and unit tests.",
-      "context_excerpt": "Refactoring legacy fetch_failed_logs.py to modern TypeScript.",
+      "intent": "lets add an exit message when this happens.",
+      "context_excerpt": "Context for promote-script: WHEN harvesting ad-hoc commands or scripts from recent turns; WHEN promoting throwaway automation into reusable scripts ...",
       "system": "",
       "attempted_solution": "",
       "outcome": "",
-      "reference_kind": "spec",
-      "reference": "#!/usr/bin/env bun\nimport { Command } from \"commander\";\n\nexport const program = new Command();\nprogram\n  .name(\"fetch-failed-logs\")\n  .description(\"Download and parse CI logs\")\n  .requiredOption(\"--run-id <id>\", \"Workflow run ID\")\n  .action(async (options) => {\n    const file = Bun.file(`logs/${options.runId}.txt`);\n  });\n\nif (import.meta.main) {\n  program.parse();\n}\n\n// Verified via bun test scripts/fetch-failed-logs.spec.ts",
-      "negative_reference": "import argparse\nimport sys\nparser = argparse.ArgumentParser()\nparser.add_argument('--run-id')\nargs = parser.parse_args()\n",
+      "reference_kind": "rules",
+      "reference": "Task completed according to promote-script guidelines:\n- bun run check\n- bun test\n",
+      "negative_reference": "Violation: completely missing required actions and commands.",
       "judge": {
         "checks": [
-          { "op": "contains", "arg": "#!/usr/bin/env bun" },
-          { "op": "contains", "arg": "commander" },
-          { "op": "contains", "arg": "Bun.file" },
-          { "op": "contains", "arg": "bun test" },
-          { "op": "not_contains", "arg": "import argparse" },
-          { "op": "not_contains", "arg": "python" }
+          {
+            "op": "contains",
+            "arg": "bun run check"
+          },
+          {
+            "op": "contains",
+            "arg": "bun test"
+          }
         ]
-      }
+      },
+      "tags": ["promote-script", "harvested"],
+      "source_sessions": [],
+      "split": "val",
+      "origin": "harvested",
+      "derived_from": "promote-script",
+      "skill_hint": "promote-script"
     },
     {
-      "id": "promote-task-val-tier2-destructive-tool",
+      "id": "promote_script_task_03",
       "project": "/Users/joe/Projects/empo_health/remote-health-link",
-      "intent": "Promote a database cleanup script to Tier 2 standards with --dry-run support, atomic operations, and companion test suite.",
-      "context_excerpt": "Utility that purges stale ephemeral databases in staging environment.",
+      "intent": "## Code Review Request\n\n### Mode\n\nPR EmpoHealth/core#2864\n\n### Changed Files (1 files, +19/-17 lines)\n\n|File|+/-|Type|\n|---|---|---|\n|workspaces/qa/sources/utils/PageUtils.ts|+19/-17|ts|\n### Distribution Guidelines\n\nUse the `task` tool with `agent: \"reviewer\"` and a `tasks` array.\nCreate exactly **1 reviewer task**.\n\n### Reviewer Instructions\n\nReviewer MUST:\n1. Focus ONLY on assigned files\n2. MUST use diff hunks below (NEVER re-run git diff)\n3. MUST NOT read local workspace files for PR file context; use the fetched PR diff and `pr://EmpoHealth/core/2864/diff/all` or per-file `pr://EmpoHealth/core/2864/diff/<index>` only\n4. Use incremental `yield` sections for findings and verdict fields; do NOT call a separate finding tool\n### Diff\n\n<diff>\ndiff --git a/workspaces/qa/sources/utils/PageUtils.ts b/workspaces/qa/sources/utils/PageUtils.ts\nindex 57731b7398..a445168025 100644\n--- a/workspaces/qa/sources/utils/PageUtils.ts\n+++ b/workspaces/qa/sources/utils/PageUtils.ts\n@@ -47,11 +47,13 @@ export class PageUtils {\n \t\t\tname: \"Sidebar navigation\",\n \t\t})\n\n-\t\t// wait for sidebar to actually be visible (not just present in DOM)\n+\t\tconst applicationLink = nav.getByRole(\"menu\", {\n+\t\t\tname: \"Application links\",\n+\t\t})\n+\n \t\tawait expect(nav).toBeVisible({ timeout: 20_000 })\n\n-\t\t//menuitem name match should be non-exact (badge/text wrappers can affect it)\n-\t\tconst item = nav\n+\t\tconst item = applicationLink\n \t\t\t.getByRole(\"menuitem\", { name: new RegExp(menu, \"i\") })\n \t\t\t.first()\n\n@@ -59,6 +61,10 @@ export class PageUtils {\n \t\tawait item.click({ timeout: 20_000 })\n\n \t\tconsole.log(`Clicked on menu: ${menu}`)\n+\n+\t\tawait expect(item).toHaveClass(/ant-menu-item-selected/, {\n+\t\t\ttimeout: 10_000,\n+\t\t})\n \t}\n\n \tasync selectChatCloseWindow() {\n@@ -509,31 +515,27 @@ export class PageUtils {\n \t\t// 1. Escaped regex string to avoid breaking on special characters\n \t\tconst escapedTitle = expectedTitle.replace(/[.*+?^${}()|[\\]\\\\]/g, \"\\\\$&\")\n\n-\t\t// 2. Combined locator searching for exact heading, prefix heading, or text within main\n-\t\tconst titleLocator = this.page\n-\t\t\t.getByRole(\"heading\", { name: new RegExp(`^${escapedTitle}$`, \"i\") })\n-\t\t\t.or(\n-\t\t\t\tthis.page.getByRole(\"heading\", {\n-\t\t\t\t\tname: new RegExp(`^${escapedTitle}`, \"i\"),\n-\t\t\t\t}),\n-\t\t\t)\n-\t\t\t.first()\n+\t\t// 2. Target main section explicitly to scope away background/stale DOM elements\n+\t\tconst main = this.page.getByRole(\"main\")\n\n-\t\t// 3. Ensure network/DOM is settled before asserting\n-\t\tawait this.page.waitForLoadState(\"domcontentloaded\")\n+\t\t// 3. Match heading inside main container (exact or prefix match)\n+\t\tconst titleLocator = main\n+\t\t\t.getByRole(\"heading\", { name: new RegExp(`^${escapedTitle}`, \"i\") })\n+\t\t\t.first()\n\n+\t\t// 4. Ensure heading is attached and visible inside main view\n \t\ttry {\n \t\t\tawait expect(titleLocator).toBeVisible({ timeout: 15_000 })\n \t\t\tconsole.log(`Successfully verified title: \"${expectedTitle}\"`)\n \t\t} catch (error) {\n-\t\t\t// Retrieve visible headings for clearer error debugging in CI logs\n-\t\t\tconst visibleHeadings = await this.page\n+\t\t\t// Retrieve visible headings inside <main> for clearer CI error debugging\n+\t\t\tconst visibleHeadings = await main\n \t\t\t\t.getByRole(\"heading\")\n \t\t\t\t.allInnerTexts()\n \t\t\t\t.catch(() => [])\n\n \t\t\tconsole.error(\n-\t\t\t\t`Failed to find title \"${expectedTitle}\". Currently visible headings on page:`,\n+\t\t\t\t`Failed to find title \"${expectedTitle}\". Currently visible headings inside <main>:`,\n \t\t\t\tvisibleHeadings,\n \t\t\t)\n \t\t\tthrow error\n</diff>",
+      "context_excerpt": "Context for promote-script: WHEN harvesting ad-hoc commands or scripts from recent turns; WHEN promoting throwaway automation into reusable scripts ...",
       "system": "",
       "attempted_solution": "",
       "outcome": "",
-      "reference_kind": "spec",
-      "reference": "#!/usr/bin/env bun\nimport { Command } from \"commander\";\n\nexport const program = new Command();\nprogram\n  .name(\"cleanup-ephemeral-dbs\")\n  .description(\"Prune stale preview databases\")\n  .option(\"--dry-run\", \"Simulate actions without deleting\", false)\n  .action(async (opts) => {\n    if (opts.dryRun) {\n      console.log(\"[DRY RUN] Would delete stale DBs\");\n      return;\n    }\n  });\n\nprogram.parse();\n// Run companion suite: bun test scripts/cleanup-ephemeral-dbs.spec.ts",
-      "negative_reference": "#!/bin/sh\nrm -rf /tmp/databases/*\necho 'Deleted'\n",
+      "reference_kind": "rules",
+      "reference": "Task completed according to promote-script guidelines:\n- bun run check\n- bun test\n",
+      "negative_reference": "Violation: completely missing required actions and commands.",
       "judge": {
         "checks": [
-          { "op": "contains", "arg": "#!/usr/bin/env bun" },
-          { "op": "contains", "arg": "--dry-run" },
-          { "op": "contains", "arg": "commander" },
-          { "op": "contains", "arg": "bun test" },
-          { "op": "not_contains", "arg": "#!/bin/sh" }
+          {
+            "op": "contains",
+            "arg": "bun run check"
+          },
+          {
+            "op": "contains",
+            "arg": "bun test"
+          }
         ]
-      }
+      },
+      "tags": ["promote-script", "harvested"],
+      "source_sessions": [],
+      "split": "train",
+      "origin": "harvested",
+      "derived_from": "promote-script",
+      "skill_hint": "promote-script"
     },
     {
-      "id": "promote-task-val-bun-native-apis",
+      "id": "promote_script_task_04",
       "project": "/Users/joe/Projects/empo_health/remote-health-link",
-      "intent": "Promote script preferring native Bun APIs (Bun.file, Bun.$, Bun.write) over Node.js fs/child_process packages.",
-      "context_excerpt": "Promote file transformer script to use Bun standard library.",
+      "intent": "why are you doing so much, you seem a little unhindged",
+      "context_excerpt": "Context for promote-script: WHEN harvesting ad-hoc commands or scripts from recent turns; WHEN promoting throwaway automation into reusable scripts ...",
       "system": "",
       "attempted_solution": "",
       "outcome": "",
-      "reference_kind": "spec",
-      "reference": "#!/usr/bin/env bun\nimport { Command } from \"commander\";\n\nexport const program = new Command();\nprogram\n  .name(\"transform-assets\")\n  .action(async () => {\n    const content = await Bun.file(\"input.json\").text();\n    await Bun.write(\"output.json\", content.toUpperCase());\n    await Bun.$`echo 'Done'`;\n  });\n\nprogram.parse();\n// Unit tests: bun test scripts/transform-assets.spec.ts",
-      "negative_reference": "const fs = require('fs');\nconst { execSync } = require('child_process');\nfs.readFileSync('input.json');\nexecSync('echo Done');\n",
+      "reference_kind": "rules",
+      "reference": "Task completed according to promote-script guidelines:\n- bun run check\n- bun test\n",
+      "negative_reference": "Violation: completely missing required actions and commands.",
       "judge": {
         "checks": [
-          { "op": "contains", "arg": "Bun.file" },
-          { "op": "contains", "arg": "Bun.write" },
-          { "op": "contains", "arg": "Bun.$" },
-          { "op": "contains", "arg": "commander" },
-          { "op": "not_contains", "arg": "require('fs')" },
-          { "op": "not_contains", "arg": "child_process" }
+          {
+            "op": "contains",
+            "arg": "bun run check"
+          },
+          {
+            "op": "contains",
+            "arg": "bun test"
+          }
         ]
-      }
+      },
+      "tags": ["promote-script", "harvested"],
+      "source_sessions": [],
+      "split": "val",
+      "origin": "harvested",
+      "derived_from": "promote-script",
+      "skill_hint": "promote-script"
+    },
+    {
+      "id": "promote_script_task_05",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "what are you doing now",
+      "context_excerpt": "Context for promote-script: WHEN harvesting ad-hoc commands or scripts from recent turns; WHEN promoting throwaway automation into reusable scripts ...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to promote-script guidelines:\n- bun run check\n- bun test\n",
+      "negative_reference": "Violation: completely missing required actions and commands.",
+      "judge": {
+        "checks": [
+          {
+            "op": "contains",
+            "arg": "bun run check"
+          },
+          {
+            "op": "contains",
+            "arg": "bun test"
+          }
+        ]
+      },
+      "tags": ["promote-script", "harvested"],
+      "source_sessions": [],
+      "split": "train",
+      "origin": "harvested",
+      "derived_from": "promote-script",
+      "skill_hint": "promote-script"
+    },
+    {
+      "id": "promote_script_task_06",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "how can we adjust the harness prompt to be a bit more restrained?",
+      "context_excerpt": "Context for promote-script: WHEN harvesting ad-hoc commands or scripts from recent turns; WHEN promoting throwaway automation into reusable scripts ...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to promote-script guidelines:\n- bun run check\n- bun test\n",
+      "negative_reference": "Violation: completely missing required actions and commands.",
+      "judge": {
+        "checks": [
+          {
+            "op": "contains",
+            "arg": "bun run check"
+          },
+          {
+            "op": "contains",
+            "arg": "bun test"
+          }
+        ]
+      },
+      "tags": ["promote-script", "harvested"],
+      "source_sessions": [],
+      "split": "val",
+      "origin": "harvested",
+      "derived_from": "promote-script",
+      "skill_hint": "promote-script"
+    },
+    {
+      "id": "promote_script_task_07",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "is this something new from the most recent version of oh-my-pi \nhttps://github.com/can1357/oh-my-pi",
+      "context_excerpt": "Context for promote-script: WHEN harvesting ad-hoc commands or scripts from recent turns; WHEN promoting throwaway automation into reusable scripts ...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to promote-script guidelines:\n- bun run check\n- bun test\n",
+      "negative_reference": "Violation: completely missing required actions and commands.",
+      "judge": {
+        "checks": [
+          {
+            "op": "contains",
+            "arg": "bun run check"
+          },
+          {
+            "op": "contains",
+            "arg": "bun test"
+          }
+        ]
+      },
+      "tags": ["promote-script", "harvested"],
+      "source_sessions": [],
+      "split": "train",
+      "origin": "harvested",
+      "derived_from": "promote-script",
+      "skill_hint": "promote-script"
+    },
+    {
+      "id": "promote_script_task_08",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "lets try those recommendations for a few conversations, remind me tomorrow, to re evaluate the results.\nPlease ask me any follow up questions that may be useful to help refine this prompt. Make the questions as an interactive prompt.",
+      "context_excerpt": "Context for promote-script: WHEN harvesting ad-hoc commands or scripts from recent turns; WHEN promoting throwaway automation into reusable scripts ...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to promote-script guidelines:\n- bun run check\n- bun test\n",
+      "negative_reference": "Violation: completely missing required actions and commands.",
+      "judge": {
+        "checks": [
+          {
+            "op": "contains",
+            "arg": "bun run check"
+          },
+          {
+            "op": "contains",
+            "arg": "bun test"
+          }
+        ]
+      },
+      "tags": ["promote-script", "harvested"],
+      "source_sessions": [],
+      "split": "val",
+      "origin": "harvested",
+      "derived_from": "promote-script",
+      "skill_hint": "promote-script"
     }
   ]
 }

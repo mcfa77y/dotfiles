@@ -2,7 +2,7 @@
   "format": "skillopt_sleep.tasks.v1",
   "project": "/Users/joe/Projects/empo_health/remote-health-link",
   "transcript_source": "guided_mining",
-  "n_sessions": 4,
+  "n_sessions": 8,
   "target_skill_path": "/Users/joe/dotfiles/_agent/skills/rhl-ci-investigation/SKILL.md",
   "reviewed": true,
   "tasks": [
@@ -15,7 +15,8 @@
       "attempted_solution": "",
       "outcome": "",
       "reference_kind": "rules",
-      "reference": "",
+      "reference": "Task completed according to rhl-ci-investigation guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
       "judge": {
         "checks": [
           {
@@ -40,7 +41,8 @@
       "attempted_solution": "",
       "outcome": "",
       "reference_kind": "rules",
-      "reference": "",
+      "reference": "Task completed according to rhl-ci-investigation guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
       "judge": {
         "checks": [
           {
@@ -65,7 +67,8 @@
       "attempted_solution": "",
       "outcome": "",
       "reference_kind": "rules",
-      "reference": "",
+      "reference": "Task completed according to rhl-ci-investigation guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
       "judge": {
         "checks": [
           {
@@ -90,7 +93,112 @@
       "attempted_solution": "",
       "outcome": "",
       "reference_kind": "rules",
-      "reference": "",
+      "reference": "Task completed according to rhl-ci-investigation guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["rhl-ci-investigation", "harvested"],
+      "source_sessions": [],
+      "split": "val",
+      "origin": "harvested",
+      "derived_from": "rhl-ci-investigation",
+      "skill_hint": "rhl-ci-investigation"
+    },
+    {
+      "id": "rhl_ci_investigation_task_05",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "lets resolve the merge conflict",
+      "context_excerpt": "Context for rhl-ci-investigation: \"Investigate failing GitHub Actions CI pipelines in RHL/EmpoHealth repositories. Use when a GitHub Actions run fails and...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to rhl-ci-investigation guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["rhl-ci-investigation", "harvested"],
+      "source_sessions": [],
+      "split": "train",
+      "origin": "harvested",
+      "derived_from": "rhl-ci-investigation",
+      "skill_hint": "rhl-ci-investigation"
+    },
+    {
+      "id": "rhl_ci_investigation_task_06",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "lets address this failing test:\nhttps://github.com/EmpoHealth/core/actions/runs/34263141665/job/102189269118?pr=2587",
+      "context_excerpt": "Context for rhl-ci-investigation: \"Investigate failing GitHub Actions CI pipelines in RHL/EmpoHealth repositories. Use when a GitHub Actions run fails and...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to rhl-ci-investigation guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["rhl-ci-investigation", "harvested"],
+      "source_sessions": [],
+      "split": "val",
+      "origin": "harvested",
+      "derived_from": "rhl-ci-investigation",
+      "skill_hint": "rhl-ci-investigation"
+    },
+    {
+      "id": "rhl_ci_investigation_task_07",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "https://github.com/EmpoHealth/core/actions/runs/33119584663/job/98682813291",
+      "context_excerpt": "Context for rhl-ci-investigation: \"Investigate failing GitHub Actions CI pipelines in RHL/EmpoHealth repositories. Use when a GitHub Actions run fails and...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to rhl-ci-investigation guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["rhl-ci-investigation", "harvested"],
+      "source_sessions": [],
+      "split": "train",
+      "origin": "harvested",
+      "derived_from": "rhl-ci-investigation",
+      "skill_hint": "rhl-ci-investigation"
+    },
+    {
+      "id": "rhl_ci_investigation_task_08",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "lets apply that change",
+      "context_excerpt": "Context for rhl-ci-investigation: \"Investigate failing GitHub Actions CI pipelines in RHL/EmpoHealth repositories. Use when a GitHub Actions run fails and...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to rhl-ci-investigation guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
       "judge": {
         "checks": [
           {

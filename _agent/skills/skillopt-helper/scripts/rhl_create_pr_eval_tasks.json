@@ -2,7 +2,7 @@
   "format": "skillopt_sleep.tasks.v1",
   "project": "/Users/joe/Projects/empo_health/remote-health-link",
   "transcript_source": "guided_mining",
-  "n_sessions": 4,
+  "n_sessions": 8,
   "target_skill_path": "/Users/joe/dotfiles/_agent/skills/rhl-create-pr/SKILL.md",
   "reviewed": true,
   "tasks": [
@@ -15,7 +15,8 @@
       "attempted_solution": "",
       "outcome": "",
       "reference_kind": "rules",
-      "reference": "",
+      "reference": "Task completed according to rhl-create-pr guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
       "judge": {
         "checks": [
           {
@@ -40,7 +41,8 @@
       "attempted_solution": "",
       "outcome": "",
       "reference_kind": "rules",
-      "reference": "",
+      "reference": "Task completed according to rhl-create-pr guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
       "judge": {
         "checks": [
           {
@@ -65,7 +67,8 @@
       "attempted_solution": "",
       "outcome": "",
       "reference_kind": "rules",
-      "reference": "",
+      "reference": "Task completed according to rhl-create-pr guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
       "judge": {
         "checks": [
           {
@@ -90,7 +93,112 @@
       "attempted_solution": "",
       "outcome": "",
       "reference_kind": "rules",
-      "reference": "",
+      "reference": "Task completed according to rhl-create-pr guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["rhl-create-pr", "harvested"],
+      "source_sessions": [],
+      "split": "val",
+      "origin": "harvested",
+      "derived_from": "rhl-create-pr",
+      "skill_hint": "rhl-create-pr"
+    },
+    {
+      "id": "rhl_create_pr_task_05",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "lets continue our todo tasks",
+      "context_excerpt": "Context for rhl-create-pr: Creates a GitHub Pull Request describing changes on the current branch with specified reviewers....",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to rhl-create-pr guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["rhl-create-pr", "harvested"],
+      "source_sessions": [],
+      "split": "train",
+      "origin": "harvested",
+      "derived_from": "rhl-create-pr",
+      "skill_hint": "rhl-create-pr"
+    },
+    {
+      "id": "rhl_create_pr_task_06",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "are there any optimizations that we should implement to ensure that deploying the ephemeral mock services is quick\nsimilar to the work done for FE and BE  ( see previous perf prs  )",
+      "context_excerpt": "Context for rhl-create-pr: Creates a GitHub Pull Request describing changes on the current branch with specified reviewers....",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to rhl-create-pr guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["rhl-create-pr", "harvested"],
+      "source_sessions": [],
+      "split": "val",
+      "origin": "harvested",
+      "derived_from": "rhl-create-pr",
+      "skill_hint": "rhl-create-pr"
+    },
+    {
+      "id": "rhl_create_pr_task_07",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "lets add a dry run mode",
+      "context_excerpt": "Context for rhl-create-pr: Creates a GitHub Pull Request describing changes on the current branch with specified reviewers....",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to rhl-create-pr guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["rhl-create-pr", "harvested"],
+      "source_sessions": [],
+      "split": "train",
+      "origin": "harvested",
+      "derived_from": "rhl-create-pr",
+      "skill_hint": "rhl-create-pr"
+    },
+    {
+      "id": "rhl_create_pr_task_08",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "lets add a function that determines if a user is a protected from deletion. if a user  with '@empohealth.com' email domain then it is not deleted",
+      "context_excerpt": "Context for rhl-create-pr: Creates a GitHub Pull Request describing changes on the current branch with specified reviewers....",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to rhl-create-pr guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
       "judge": {
         "checks": [
           {

@@ -1,0 +1,218 @@
+{
+  "format": "skillopt_sleep.tasks.v1",
+  "project": "/Users/joe/Projects/empo_health/remote-health-link",
+  "transcript_source": "guided_mining",
+  "n_sessions": 8,
+  "target_skill_path": "/Users/joe/dotfiles/_agent/skills/refresh-omp-model-config/SKILL.md",
+  "reviewed": true,
+  "tasks": [
+    {
+      "id": "refresh_omp_model_config_task_01",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "we were in the middle of addressing bun sonar:issues; lets continue",
+      "context_excerpt": "Context for refresh-omp-model-config: \"Refresh any agent/config.yml.provider model catalog from omp models, picking the newest/best models per role. Use when ...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to refresh-omp-model-config guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["refresh-omp-model-config", "harvested"],
+      "source_sessions": [],
+      "split": "train",
+      "origin": "harvested",
+      "derived_from": "refresh-omp-model-config",
+      "skill_hint": "refresh-omp-model-config"
+    },
+    {
+      "id": "refresh_omp_model_config_task_02",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "lets figure out what is happening with our empo-ai models",
+      "context_excerpt": "Context for refresh-omp-model-config: \"Refresh any agent/config.yml.provider model catalog from omp models, picking the newest/best models per role. Use when ...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to refresh-omp-model-config guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["refresh-omp-model-config", "harvested"],
+      "source_sessions": [],
+      "split": "val",
+      "origin": "harvested",
+      "derived_from": "refresh-omp-model-config",
+      "skill_hint": "refresh-omp-model-config"
+    },
+    {
+      "id": "refresh_omp_model_config_task_03",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "## Code Review Request\n\n### Mode\n\nPR EmpoHealth/core#2676\n\n### Changed Files (41 files, +804/-47 lines)\n\n|File|+/-|Type|\n|---|---|---|\n|.github/workflows/backend-api--production-database-migration.yml|+12/-1|yml|\n|.github/workflows/backend-api--staging.yml|+15/-3|yml|\n|.github/workflows/qa--staging.yml|+14/-0|yml|\n|workspaces/_repository-configuration/infrastructure/modules/aws-oidc-role/main.tf|+6/-2|tf|\n|workspaces/_repository-configuration/infrastructure/modules/aws-oidc-role/outputs.tf|+9/-0|tf|\n|workspaces/_repository-configuration/infrastructure/modules/aws-oidc-role/variables.tf|+9/-3|tf|\n|workspaces/_repository-configuration/infrastructure/stack/aws-oidc.tf|+15/-0|tf|\n|workspaces/_repository-configuration/infrastructure/stack/outputs.tf|+5/-0|tf|\n|workspaces/backend-api/README.md|+13/-0|md|\n|workspaces/backend-api/documentation/aws-access.md|+55/-7|md|\n|workspaces/backend-api/infrastructure/modules/migration-infrastructure/main.tf|+6/-4|tf|\n|workspaces/backend-api/infrastructure/modules/migration-infrastructure/variables.tf|+18/-0|tf|\n|workspaces/backend-api/infrastructure/modules/worker-service/main.tf|+13/-1|tf|\n|workspaces/backend-api/infrastructure/modules/worker-service/variables.tf|+10/-0|tf|\n|workspaces/backend-api/infrastructure/stacks/production-migration/main.tf|+1/-0|tf|\n|workspaces/backend-api/infrastructure/stacks/production-migration/variables.tf|+9/-1|tf|\n|workspaces/backend-api/infrastructure/stacks/staging-migration/main.tf|+1/-0|tf|\n|workspaces/backend-api/infrastructure/stacks/staging-migration/variables.tf|+9/-1|tf|\n|workspaces/backend-api/migrate-mongo-config.js|+0/-2|js|\n|workspaces/backend-api/package.json|+2/-0|json|\n|workspaces/backend-api/sources/apps/data-api/src/constants/pii.constants.ts|+4/-0|ts|\n|workspaces/backend-api/sources/libs/core/src/config/database.ts|+5/-0|ts|\n|workspaces/backend-api/sources/libs/core/src/config/server-config.spec.ts|+14/-0|ts|\n|workspaces/backend-api/sources/libs/database/src/database.module.ts|+32/-19|ts|\n|workspaces/backend-api/sources/libs/database/src/index.ts|+7/-0|ts|\n|workspaces/backend-api/sources/libs/database/src/mongo-connection-options.spec.ts|+103/-0|ts|\n|workspaces/backend-api/sources/libs/database/src/mongo-connection-options.ts|+78/-0|ts|\n|workspaces/common/infrastructure/service-ecs/main.tf|+13/-1|tf|\n|workspaces/common/infrastructure/service-ecs/variables.tf|+10/-0|tf|\n|workspaces/common/infrastructure/service-empo/main.tf|+1/-0|tf|\n|workspaces/common/infrastructure/service-empo/variables.tf|+6/-0|tf|\n|workspaces/helper-scripts/rhl-api-tools/README.md|+3/-2|md|\n|workspaces/helper-scripts/rhl-api-tools/package.json|+2/-0|json|\n|workspaces/phone-webhook/infrastructure/modules/general-resources/iam-atlas.tf|+174/-0|tf|\n|workspaces/phone-webhook/infrastructure/modules/general-resources/outputs.tf|+23/-0|tf|\n|workspaces/phone-webhook/infrastructure/modules/general-resources/variables.tf|+29/-0|tf|\n|workspaces/phone-webhook/infrastructure/stacks/production/outputs.tf|+20/-0|tf|\n|workspaces/phone-webhook/infrastructure/stacks/staging/main.tf|+19/-0|tf|\n|workspaces/phone-webhook/infrastructure/stacks/staging/outputs.tf|+25/-0|tf|\n|workspaces/phone-webhook/infrastructure/stacks/staging/variables.tf|+12/-0|tf|\n| workspaces/qa/package.json | +2/-0 | json |### Excluded Files (1)\n\n- `yarn.lock` (+100/-0) — lock file\n\n### Distribution Guidelines\n\nUse the `task` tool with `agent: \"reviewer\"` and a `tasks` array.\nSpawn **4 reviewer agents** in parallel.\nGroup files by locality, e.g.:\n- Same directory/module → same agent\n- Related functionality → same agent\n- Tests with their implementation files → same agent\n\n### Reviewer Instructions\n\nReviewer MUST:\n1. Focus ONLY on assigned files\n2. MUST read assigned PR file diffs from `pr://EmpoHealth/core/2676/diff/all` or per-file `pr://EmpoHealth/core/2676/diff/<index>`; NEVER use local `git diff`/`git show` for PR diff content\n3. MUST NOT read local workspace files for PR file context; use the fetched PR diff and `pr://EmpoHealth/core/2676/diff/all` or per-file `pr://EmpoHealth/core/2676/diff/<index>` only\n4. Use incremental `yield` sections for findings and verdict fields; do NOT call a separate finding tool\n\n### Diff Previews\n\n_Full diff too large (41 files). Showing first ~5 lines per file._\n\n#### .github/workflows/backend-api--production-database-migration.yml\n\n```diff\necho \"Skipping migration execution.\"\n           fi\n\n+      - name: Compute migration image tag\n+        if: steps.check-migrations.outputs.migration_files_exist == 'true'\n```\n\n#### .github/workflows/backend-api--staging.yml\n\n```diff\nneeds: [setup, check-migration-files]\n     if: needs.check-migration-files.outputs.migration_files_exist == 'true'\n     runs-on: ubuntu-latest\n+    outputs:\n+      migration-image-tag: ${{ steps.migration-image-tag.outputs.image_tag }}\n```\n\n#### .github/workflows/qa--staging.yml\n\n```diff\nworking-directory: workspaces/qa\n         run: yarn playwright install chromium\n\n+      - name: Configure AWS credentials for MongoDB Atlas\n+        uses: aws-actions/configure-aws-credentials@v6\n```\n\n#### workspaces/_repository-configuration/infrastructure/modules/aws-oidc-role/main.tf\n\n```diff\n}\n }\n\n+locals {\n+  role_name_suffix = coalesce(var.role_name_suffix, var.permissions_type)\n```\n\n#### workspaces/_repository-configuration/infrastructure/modules/aws-oidc-role/outputs.tf\n\n```diff\nnew file mode 100644\n+output \"role_arn\" {\n+  value       = aws_iam_role.github_actions.arn\n+  description = \"ARN of the GitHub Actions OIDC role. MongoDB Atlas identifies an AWS IAM database user by this exact ARN.\"\n+}\n```\n\n#### workspaces/_repository-configuration/infrastructure/modules/aws-oidc-role/variables.tf\n\n```diff\nvariable \"permissions_type\" {\n   type        = string\n-  description = \"The type of permissions to add to this role. Supported values: edit, terraform-remote-state\"\n+  description = \"The type of permissions to add to this role. Supported values: edit, terraform-remote-state, none. Use `none` for a role that only carries an identity, such as a role registered as a MongoDB Atlas AWS IAM database user.\"\n```\n\n#### workspaces/_repository-configuration/infrastructure/stack/aws-oidc.tf\n\n```diff\naws = aws.staging\n   }\n }\n+\n+module \"staging_atlas_qa\" {\n```\n\n#### workspaces/_repository-configuration/infrastructure/stack/outputs.tf\n\n```diff\noutput \"infisical_project_id\" {\n   value = infisical_project.remote-health-link.id\n }\n+\n+output \"staging_atlas_qa_role_arn\" {\n```\n\n#### workspaces/backend-api/README.md\n\n```diff\nThe migration config loads environment variables from **`.env.local`**:\n\n  - **`MONGODB_URI`**: Mongo connection string to the database you want to migrate.\n+\n+ Staging and production authenticate with AWS IAM rather than a username and password, so the connection string holds no secret:\n```\n\n#### workspaces/backend-api/documentation/aws-access.md\n\n```diff\n-AWS Access\n-==========\n+# AWS Access\n\n In order to access AWS for use with Terraform, an AWS profile must be properly configured. Empo Health's AWS infrastructure requires Multi-Factor Authentication (MFA), which requires additional configuration. This document describes the process for configuring an AWS profile with MFA for use with Terraform.\n```\n\n#### workspaces/backend-api/infrastructure/modules/migration-infrastructure/main.tf\n\n```diff\nmemory                   = 1024\n\n   execution_role_arn = aws_iam_role.migration_task_execution_role.arn\n+  task_role_arn      = var.task_role_arn\n```\n\n#### workspaces/backend-api/infrastructure/modules/migration-infrastructure/variables.tf\n\n```diff\ntype        = string\n   description = \"VPC ID where the migration task will run\"\n }\n+\n+variable \"task_role_arn\" {\n```\n\n#### workspaces/backend-api/infrastructure/modules/worker-service/main.tf\n\n```diff\ntask_exec_secret_arns = [for s in concat(var.secrets, local.worker_secrets) : s.valueFrom]\n\n-  tasks_iam_role_policies = var.tasks_iam_role_policies\n+  create_tasks_iam_role   = var.tasks_iam_role_arn == null\n```\n\n#### workspaces/backend-api/infrastructure/modules/worker-service/variables.tf\n\n```diff\ndefault     = {}\n }\n\n+variable \"tasks_iam_role_arn\" {\n+  description = \"Pre-existing IAM role ARN to use as the worker ECS task role. When null, the ECS service module creates its own task role.\"\n```\n\n#### workspaces/backend-api/infrastructure/stacks/production-migration/main.tf\n\n```diff\nbackend_secrets    = data.terraform_remote_state.phone_webhook.outputs.backend_secrets\n   ecr_repository_url = data.terraform_remote_state.ecs.outputs.ecr_repository_api_url\n   vpc_id             = data.terraform_remote_state.vpc.outputs.vpc_id\n+  migrate_image_tag  = var.migrate_image_tag\n }\n```\n\n#### workspaces/backend-api/infrastructure/stacks/production-migration/variables.tf\n\n```diff\ndefault     = \"\"\n }\n\n-\n+variable \"migrate_image_tag\" {\n```\n\n#### workspaces/backend-api/infrastructure/stacks/staging-migration/main.tf\n\n```diff\nbackend_secrets    = data.terraform_remote_state.phone_webhook.outputs.backend_secrets\n   ecr_repository_url = data.terraform_remote_state.ecs.outputs.ecr_repository_url_api\n   vpc_id             = data.terraform_remote_state.vpc.outputs.vpc_id\n+  migrate_image_tag  = var.migrate_image_tag\n }\n```\n\n#### workspaces/backend-api/infrastructure/stacks/staging-migration/variables.tf\n\n```diff\ndefault     = \"\"\n }\n\n-\n+variable \"migrate_image_tag\" {\n```\n\n#### workspaces/backend-api/migrate-mongo-config.js\n\n```diff\nmongodb: {\n \t\turl: process.env.MONGODB_URI,\n \t\toptions: {\n-\t\t\tuseNewUrlParser: true,\n-\t\t\tuseUnifiedTopology: true,\n```\n\n#### workspaces/backend-api/package.json\n\n```diff\n\"@aws-sdk/client-sesv2\": \"3.1030.0\",\n \t\t\"@aws-sdk/client-sqs\": \"3.925.0\",\n \t\t\"@aws-sdk/cloudfront-signer\": \"3.921.0\",\n+\t\t\"@aws-sdk/credential-providers\": \"3.925.0\",\n \t\t\"@aws-sdk/lib-storage\": \"3.925.0\",\n```\n\n#### workspaces/backend-api/sources/apps/data-api/src/constants/pii.constants.ts\n\n```diff\n\"secret\",\n \t\"password_confirmation\",\n \t\"icaltoken\",\n+\t\"secretaccesskey\",\n+\t\"sessiontoken\",\n```\n\n#### workspaces/backend-api/sources/libs/core/src/config/database.ts\n\n```diff\nget MongodbUri(): string {\n \t\treturn serverConfig().database.mongoUri\n \t}\n+\n+\t@IsString()\n```\n\n#### workspaces/backend-api/sources/libs/core/src/config/server-config.spec.ts\n\n```diff\nconst FAKE_DATABASE_HOST = \"cluster.example.mongodb.net\"\n const FAKE_DATABASE_NAME = \"database-pr-4201\"\n const FAKE_MONGODB_URI = `mongodb+srv://${FAKE_DATABASE_USERNAME}:${FAKE_DATABASE_PASSWORD}@${FAKE_DATABASE_HOST}/database?ssl=true`\n+const FAKE_IAM_MONGODB_URI = `mongodb+srv://${FAKE_DATABASE_HOST}/database?authSource=%24external&authMechanism=MONGODB-AWS&retryWrites=true&w=majority`\n+const FAKE_AWS_REGION = \"us-west-2\"\n```\n\n#### workspaces/backend-api/sources/libs/database/src/database.module.ts\n\n```diff\nimport { CoreModule } from \"../../core/src\"\n import { DatabaseConfig } from \"../../core/src/config/database\"\n import { MongooseModule } from \"@nestjs/mongoose\"\n+import { PinoLogger } from \"nestjs-pino\"\n+import {\n```\n\n#### workspaces/backend-api/sources/libs/database/src/index.ts\n\n```diff\nexport * from \"./database.module\"\n+export {\n+\tMONGO_AUTH_MECHANISM_AWS,\n+\tMONGO_AUTH_MECHANISM_SCRAM,\n+\tbuildMongoConnectionOptions,\n```\n\n#### workspaces/backend-api/sources/libs/database/src/mongo-connection-options.spec.ts\n\n```diff\nnew file mode 100644\n+import { fromNodeProviderChain } from \"@aws-sdk/credential-providers\"\n+import {\n+\tbuildMongoConnectionOptions,\n+\tgetMongoAuthMechanismLabel,\n```\n\n#### workspaces/backend-api/sources/libs/database/src/mongo-connection-options.ts\n\n```diff\nnew file mode 100644\n+import { fromNodeProviderChain } from \"@aws-sdk/credential-providers\"\n+import type { MongooseModuleFactoryOptions } from \"@nestjs/mongoose\"\n+\n+export const MONGO_AUTH_MECHANISM_AWS = \"MONGODB-AWS\"\n```\n\n#### workspaces/common/infrastructure/service-ecs/main.tf\n\n```diff\ntask_exec_secret_arns = [for s in var.secrets : s.valueFrom]\n\n-  tasks_iam_role_policies = var.tasks_iam_role_policies\n+  create_tasks_iam_role   = var.tasks_iam_role_arn == null\n```\n\n#### workspaces/common/infrastructure/service-ecs/variables.tf\n\n```diff\ndefault     = {}\n }\n\n+variable \"tasks_iam_role_arn\" {\n+  description = \"Pre-existing IAM role ARN to use as the ECS task role. When null, the ECS service module creates its own task role. When set, the module skips role creation and this wrapper attaches `tasks_iam_role_policies` to the provided role instead.\"\n```\n\n#### workspaces/common/infrastructure/service-empo/main.tf\n\n```diff\nalb_security_group_id        = var.alb_security_group_id != null ? var.alb_security_group_id : try(data.terraform_remote_state.ecs.outputs.alb_security_group_id, null)\n   lifecycle_hooks              = merge(local.sigverify_hook, var.lifecycle_hooks)\n   tasks_iam_role_policies      = var.tasks_iam_role_policies\n+  tasks_iam_role_arn           = var.tasks_iam_role_arn\n   alarm_sns_topic_arn          = var.alarm_sns_topic_arn\n```\n\n#### workspaces/common/infrastructure/service-empo/variables.tf\n\n```diff\ndefault     = {}\n }\n\n+variable \"tasks_iam_role_arn\" {\n+  description = \"Pre-existing IAM role ARN to use as the ECS task role. When null, the ECS service module creates its own task role.\"\n```\n\n#### workspaces/helper-scripts/rhl-api-tools/README.md\n\n```diff\n# Clerk\n CLERK_SECRET_KEY=sk_test_xxx\n\n-# MongoDB\n-MONGODB_URI=mongodb+srv://user:pass@cluster/db?retryWrites=true&w=majority\n```\n\n#### workspaces/helper-scripts/rhl-api-tools/package.json\n\n```diff\n},\n \t\"dependencies\": {\n \t\t\"@aws-sdk/client-s3\": \"^3.864.0\",\n+\t\t\"@aws-sdk/credential-providers\": \"3.925.0\",\n \t\t\"@clerk/backend\": \"^2.18.3\",\n```\n\n#### workspaces/phone-webhook/infrastructure/modules/general-resources/iam-atlas.tf\n\n```diff\nnew file mode 100644\n+# MongoDB Atlas AWS IAM authentication.\n+\n+locals {\n+  is_production_environment = var.environment == \"production\"\n```\n\n#### workspaces/phone-webhook/infrastructure/modules/general-resources/outputs.tf\n\n```diff\ndescription = \"Security group ID for the application load balancer\"\n   value       = aws_security_group.alb.id\n }\n+\n+output \"mongodb_uri_iam\" {\n```\n\n#### workspaces/phone-webhook/infrastructure/modules/general-resources/variables.tf\n\n```diff\ntype        = number\n   default     = 60\n }\n+\n+variable \"atlas_developer_sso_account_id\" {\n```\n\n#### workspaces/phone-webhook/infrastructure/stacks/production/outputs.tf\n\n```diff\ndescription = \"ARN of the Twilio DLQ queue\"\n   value       = module.general-resources.sqs_twilio_dlq_queue_arn\n }\n+\n+output \"mongodb_uri_iam\" {\n```\n\n#### workspaces/phone-webhook/infrastructure/stacks/staging/main.tf\n\n```diff\ndefault_atlas_ip_access_list = \"0.0.0.0/0\"\n   }\n   mongodb_uri = module.general-resources[0].mongodb_uri\n+\n+  atlas_developer_sso_account_id      = var.atlas_developer_sso_account_id\n```\n\n#### workspaces/phone-webhook/infrastructure/stacks/staging/outputs.tf\n\n```diff\ndescription = \"ARN of the staging wildcard certificate\"\n   value       = length(aws_acm_certificate.staging_wildcard) > 0 ? aws_acm_certificate.staging_wildcard[0].arn : null\n }\n+\n+output \"mongodb_uri_iam\" {\n```\n\n#### workspaces/phone-webhook/infrastructure/stacks/staging/variables.tf\n\n```diff\ntype        = string\n   sensitive   = true\n }\n+\n+variable \"atlas_developer_sso_account_id\" {\n```\n\n#### workspaces/qa/package.json\n\n```diff\n\"clean-up-qa-orgs:qa-auto\": \"npx tsx --tsconfig ./tsconfig.json ./script/clean-up-qa-orgs.ts \\\"QA-AUTO\\\"\"\n \t},\n \t\"dependencies\": {\n+\t\t\"@aws-sdk/credential-providers\": \"3.925.0\",\n \t\t\"@faker-js/faker\": \"^9.8.0\",\n```",
+      "context_excerpt": "Context for refresh-omp-model-config: \"Refresh any agent/config.yml.provider model catalog from omp models, picking the newest/best models per role. Use when ...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to refresh-omp-model-config guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["refresh-omp-model-config", "harvested"],
+      "source_sessions": [],
+      "split": "train",
+      "origin": "harvested",
+      "derived_from": "refresh-omp-model-config",
+      "skill_hint": "refresh-omp-model-config"
+    },
+    {
+      "id": "refresh_omp_model_config_task_04",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "lets see which models we have access to for our empo-ai provider\n\n Warning: Fallback: empo-ai/anthropic/claude-opus-5:high -> empo-ai/anthropic/claude-opus-4-7:high\n\n──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────\n  Retry failed after 1 attempts: 404 Publisher model `projects/empo-health-ai/locations/global/publishers/anthropic/models/claude-opus-4-7` was not found or your project does not have access to it. Ensure you are using a valid model name and that the model\n   is available in the specified region. For more information, see: https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations.\n Dismissed when you send your next message.",
+      "context_excerpt": "Context for refresh-omp-model-config: \"Refresh any agent/config.yml.provider model catalog from omp models, picking the newest/best models per role. Use when ...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to refresh-omp-model-config guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["refresh-omp-model-config", "harvested"],
+      "source_sessions": [],
+      "split": "val",
+      "origin": "harvested",
+      "derived_from": "refresh-omp-model-config",
+      "skill_hint": "refresh-omp-model-config"
+    },
+    {
+      "id": "refresh_omp_model_config_task_05",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "this is a test. just reply with \"ok\"",
+      "context_excerpt": "Context for refresh-omp-model-config: \"Refresh any agent/config.yml.provider model catalog from omp models, picking the newest/best models per role. Use when ...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to refresh-omp-model-config guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["refresh-omp-model-config", "harvested"],
+      "source_sessions": [],
+      "split": "train",
+      "origin": "harvested",
+      "derived_from": "refresh-omp-model-config",
+      "skill_hint": "refresh-omp-model-config"
+    },
+    {
+      "id": "refresh_omp_model_config_task_06",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "when switching to gemini 3.8 i got\n\n──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────\n  400 Request body is not valid JSON.\n   raw-http-request=/Users/joe/.omp/logs/http-400-requests/1789594791592-1fxgjaedgbvqg.json\n Dismissed when you send your next message.",
+      "context_excerpt": "Context for refresh-omp-model-config: \"Refresh any agent/config.yml.provider model catalog from omp models, picking the newest/best models per role. Use when ...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to refresh-omp-model-config guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["refresh-omp-model-config", "harvested"],
+      "source_sessions": [],
+      "split": "val",
+      "origin": "harvested",
+      "derived_from": "refresh-omp-model-config",
+      "skill_hint": "refresh-omp-model-config"
+    },
+    {
+      "id": "refresh_omp_model_config_task_07",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "lets run a small sweep against the models available to empo-ai running the same ok test",
+      "context_excerpt": "Context for refresh-omp-model-config: \"Refresh any agent/config.yml.provider model catalog from omp models, picking the newest/best models per role. Use when ...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to refresh-omp-model-config guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["refresh-omp-model-config", "harvested"],
+      "source_sessions": [],
+      "split": "train",
+      "origin": "harvested",
+      "derived_from": "refresh-omp-model-config",
+      "skill_hint": "refresh-omp-model-config"
+    },
+    {
+      "id": "refresh_omp_model_config_task_08",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "lets do a quick test, say \"ok\"",
+      "context_excerpt": "Context for refresh-omp-model-config: \"Refresh any agent/config.yml.provider model catalog from omp models, picking the newest/best models per role. Use when ...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to refresh-omp-model-config guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["refresh-omp-model-config", "harvested"],
+      "source_sessions": [],
+      "split": "val",
+      "origin": "harvested",
+      "derived_from": "refresh-omp-model-config",
+      "skill_hint": "refresh-omp-model-config"
+    }
+  ]
+}

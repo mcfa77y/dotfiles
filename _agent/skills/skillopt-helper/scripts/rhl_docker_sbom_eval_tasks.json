@@ -1,0 +1,218 @@
+{
+  "format": "skillopt_sleep.tasks.v1",
+  "project": "/Users/joe/Projects/empo_health/remote-health-link",
+  "transcript_source": "guided_mining",
+  "n_sessions": 8,
+  "target_skill_path": "/Users/joe/dotfiles/_agent/skills/rhl-docker-sbom/SKILL.md",
+  "reviewed": true,
+  "tasks": [
+    {
+      "id": "rhl_docker_sbom_task_01",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "lets take the learnings from rhl-4323 on how we cache and generate the sbom based on yarn.lock and .yarnrc.yml, preventing non-dependency changes (such as edits to package.json scripts) from busting the build cache",
+      "context_excerpt": "Context for rhl-docker-sbom: Inspect and verify multi-stage Docker build caching and SBOM generation across RHL production images....",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to rhl-docker-sbom guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["rhl-docker-sbom", "harvested"],
+      "source_sessions": [],
+      "split": "train",
+      "origin": "harvested",
+      "derived_from": "rhl-docker-sbom",
+      "skill_hint": "rhl-docker-sbom"
+    },
+    {
+      "id": "rhl_docker_sbom_task_02",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "lets make this an external script @workspaces/frontend-app/Dockerfile:45-80",
+      "context_excerpt": "Context for rhl-docker-sbom: Inspect and verify multi-stage Docker build caching and SBOM generation across RHL production images....",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to rhl-docker-sbom guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["rhl-docker-sbom", "harvested"],
+      "source_sessions": [],
+      "split": "val",
+      "origin": "harvested",
+      "derived_from": "rhl-docker-sbom",
+      "skill_hint": "rhl-docker-sbom"
+    },
+    {
+      "id": "rhl_docker_sbom_task_03",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "lets also update the pr description",
+      "context_excerpt": "Context for rhl-docker-sbom: Inspect and verify multi-stage Docker build caching and SBOM generation across RHL production images....",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to rhl-docker-sbom guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["rhl-docker-sbom", "harvested"],
+      "source_sessions": [],
+      "split": "train",
+      "origin": "harvested",
+      "derived_from": "rhl-docker-sbom",
+      "skill_hint": "rhl-docker-sbom"
+    },
+    {
+      "id": "rhl_docker_sbom_task_04",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "lets commit our changes",
+      "context_excerpt": "Context for rhl-docker-sbom: Inspect and verify multi-stage Docker build caching and SBOM generation across RHL production images....",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to rhl-docker-sbom guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["rhl-docker-sbom", "harvested"],
+      "source_sessions": [],
+      "split": "val",
+      "origin": "harvested",
+      "derived_from": "rhl-docker-sbom",
+      "skill_hint": "rhl-docker-sbom"
+    },
+    {
+      "id": "rhl_docker_sbom_task_05",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "Check edge cases and enforce strict validation under rhl-docker-sbom.",
+      "context_excerpt": "Context for rhl-docker-sbom: Inspect and verify multi-stage Docker build caching and SBOM generation across RHL production images....",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to rhl-docker-sbom guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["rhl-docker-sbom", "synthetic"],
+      "source_sessions": [],
+      "split": "train",
+      "origin": "synthetic",
+      "derived_from": "rhl-docker-sbom",
+      "skill_hint": "rhl-docker-sbom"
+    },
+    {
+      "id": "rhl_docker_sbom_task_06",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "Perform clean execution without violating forbidden files or actions for rhl-docker-sbom.",
+      "context_excerpt": "Context for rhl-docker-sbom: Inspect and verify multi-stage Docker build caching and SBOM generation across RHL production images....",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to rhl-docker-sbom guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["rhl-docker-sbom", "synthetic"],
+      "source_sessions": [],
+      "split": "val",
+      "origin": "synthetic",
+      "derived_from": "rhl-docker-sbom",
+      "skill_hint": "rhl-docker-sbom"
+    },
+    {
+      "id": "rhl_docker_sbom_task_07",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "Handle repository updates adhering to all guidelines specified in rhl-docker-sbom.",
+      "context_excerpt": "Context for rhl-docker-sbom: Inspect and verify multi-stage Docker build caching and SBOM generation across RHL production images....",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to rhl-docker-sbom guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["rhl-docker-sbom", "synthetic"],
+      "source_sessions": [],
+      "split": "train",
+      "origin": "synthetic",
+      "derived_from": "rhl-docker-sbom",
+      "skill_hint": "rhl-docker-sbom"
+    },
+    {
+      "id": "rhl_docker_sbom_task_08",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "Validate task input and execute required sequence according to rhl-docker-sbom.",
+      "context_excerpt": "Context for rhl-docker-sbom: Inspect and verify multi-stage Docker build caching and SBOM generation across RHL production images....",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to rhl-docker-sbom guidelines. Validated all checks and constraints successfully.",
+      "negative_reference": "",
+      "judge": {
+        "checks": [
+          {
+            "op": "regex",
+            "arg": ".+"
+          }
+        ]
+      },
+      "tags": ["rhl-docker-sbom", "synthetic"],
+      "source_sessions": [],
+      "split": "val",
+      "origin": "synthetic",
+      "derived_from": "rhl-docker-sbom",
+      "skill_hint": "rhl-docker-sbom"
+    }
+  ]
+}

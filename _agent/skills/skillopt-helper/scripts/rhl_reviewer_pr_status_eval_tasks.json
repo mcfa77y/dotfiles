@@ -1,0 +1,218 @@
+{
+  "format": "skillopt_sleep.tasks.v1",
+  "project": "/Users/joe/Projects/empo_health/remote-health-link",
+  "transcript_source": "guided_mining",
+  "n_sessions": 8,
+  "target_skill_path": "/Users/joe/dotfiles/_agent/skills/rhl-reviewer-pr-status/SKILL.md",
+  "reviewed": true,
+  "tasks": [
+    {
+      "id": "rhl_reviewer_pr_status_task_01",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "is this the same issue as https://linear.app/empo-health/issue/RHL-4523/bug-an-unexpected-error-occurred-please-try-again-when-submitting\nhttps://linear.app/empo-health/issue/RHL-4634/fix-visit-patch-404-when-scheduling-visits-in-qa-regression-tests",
+      "context_excerpt": "Context for rhl-reviewer-pr-status: \"Check open PRs for updates, reviews, comments, and blocking rules from a specific reviewer (e.g., edahlseng).\"...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to rhl-reviewer-pr-status guidelines:\n- git push\n",
+      "negative_reference": "Violation: completely missing required actions and commands.",
+      "judge": {
+        "checks": [
+          {
+            "op": "contains",
+            "arg": "git push"
+          }
+        ]
+      },
+      "tags": ["rhl-reviewer-pr-status", "harvested"],
+      "source_sessions": [],
+      "split": "train",
+      "origin": "harvested",
+      "derived_from": "rhl-reviewer-pr-status",
+      "skill_hint": "rhl-reviewer-pr-status"
+    },
+    {
+      "id": "rhl_reviewer_pr_status_task_02",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "## Code Review Request\n\n### Mode\n\nPR EmpoHealth/core#3634\n\n### Changed Files (19 files, +748/-318 lines)\n\nIndex is the file's 1-based position in the full PR diff; excluded files leave gaps. Assign each file with its exact Diff URL below.\n\n|Index|File|+/-|Type|Diff URL|\n|---|---|---|---|---|\n|1|.github/workflows/backend-api--production-database-migration.yml|+21/-75|yml|`pr://EmpoHealth/core/3634/diff/1?at=1795114218450`|\n|2|.github/workflows/backend-api--production.yml|+28/-0|yml|`pr://EmpoHealth/core/3634/diff/2?at=1795114218450`|\n|3|.github/workflows/backend-api--staging.yml|+7/-221|yml|`pr://EmpoHealth/core/3634/diff/3?at=1795114218450`|\n|4|workspaces/backend-api/infrastructure/modules/migration-infrastructure/main.tf|+75/-10|tf|`pr://EmpoHealth/core/3634/diff/4?at=1795114218450`|\n|5|workspaces/backend-api/infrastructure/modules/migration-infrastructure/outputs.tf|+10/-0|tf|`pr://EmpoHealth/core/3634/diff/5?at=1795114218450`|\n|6|workspaces/backend-api/infrastructure/modules/migration-infrastructure/run-migration.sh|+261/-0|sh|`pr://EmpoHealth/core/3634/diff/6?at=1795114218450`|\n|7|workspaces/backend-api/infrastructure/modules/migration-infrastructure/variables.tf|+48/-2|tf|`pr://EmpoHealth/core/3634/diff/7?at=1795114218450`|\n|8|workspaces/backend-api/infrastructure/stacks/production-migration/main.tf|+7/-0|tf|`pr://EmpoHealth/core/3634/diff/8?at=1795114218450`|\n|9|workspaces/backend-api/infrastructure/stacks/production/main.tf|+36/-0|tf|`pr://EmpoHealth/core/3634/diff/9?at=1795114218450`|\n|10|workspaces/backend-api/infrastructure/stacks/production/outputs.tf|+30/-0|tf|`pr://EmpoHealth/core/3634/diff/10?at=1795114218450`|\n|11|workspaces/backend-api/infrastructure/stacks/production/variables.tf|+6/-0|tf|`pr://EmpoHealth/core/3634/diff/11?at=1795114218450`|\n|12|workspaces/backend-api/infrastructure/stacks/staging-migration/main.tf|+6/-0|tf|`pr://EmpoHealth/core/3634/diff/12?at=1795114218450`|\n|13|workspaces/backend-api/infrastructure/stacks/staging/main.tf|+38/-0|tf|`pr://EmpoHealth/core/3634/diff/13?at=1795114218450`|\n|14|workspaces/backend-api/infrastructure/stacks/staging/outputs.tf|+30/-0|tf|`pr://EmpoHealth/core/3634/diff/14?at=1795114218450`|\n|15|workspaces/backend-api/infrastructure/stacks/staging/variables.tf|+6/-0|tf|`pr://EmpoHealth/core/3634/diff/15?at=1795114218450`|\n|16|workspaces/backend-api/migrate-mongo-config.js|+32/-4|js|`pr://EmpoHealth/core/3634/diff/16?at=1795114218450`|\n|17|workspaces/backend-api/scripts/check-migration-status.ts|+6/-6|ts|`pr://EmpoHealth/core/3634/diff/17?at=1795114218450`|\n|18|workspaces/backend-api/sources/libs/common/src/utils/migrate-mongo-config.spec.ts|+52/-0|ts|`pr://EmpoHealth/core/3634/diff/18?at=1795114218450`|\n|19|workspaces/backend-api/sources/migrations/20261117000000-rhl-4676-terraform-migration-smoke-test.js|+49/-0|js|`pr://EmpoHealth/core/3634/diff/19?at=1795114218450`|\n\n### Distribution Guidelines\n\nUse the `task` tool with a `tasks` array. Set `agent: \"reviewer\"` inside every `tasks[]` item (`tasks[].agent`), never at the top level or omitted.\nSpawn **4 reviewer agents** in parallel.\nGroup files by locality, e.g.:\n- Same directory/module → same agent\n- Related functionality → same agent\n- Tests with their implementation files → same agent\n\n### Reviewer Instructions\n\nReviewer MUST:\n1. Focus ONLY on assigned files\n2. MUST read assigned PR file diffs using the exact Diff URL in the Changed Files table or `pr://EmpoHealth/core/3634/diff/all?at=1795114218450`; NEVER use local `git diff`/`git show` for PR diff content\n3. NEVER read local workspace files for PR file context; use the fetched PR diff, the exact Diff URL in the Changed Files table, or `pr://EmpoHealth/core/3634/diff/all?at=1795114218450` only\n4. Use incremental `yield` sections for findings and verdict fields; do NOT call a separate finding tool\n\n### Diff Previews\n\n_Full diff too large (19 files). Showing first ~5 lines per file._\n\n#### .github/workflows/backend-api--production-database-migration.yml\n\n```diff\n+# TODO: Remove this workflow in the cleanup PR once the first production release with\n+# a new migration has been applied successfully by `terraform apply` (module.db_migration in\n+# workspaces/backend-api/infrastructure/stacks/production). Until then it is kept only as a\n+# transitional fallback (re-run pending migrations if the automatic run fails) and as the\n+# emergency `down` / `status` entry point. Remove it together with stacks/production-migration,\n```\n\n#### .github/workflows/backend-api--production.yml\n\n```diff\ndescription: Git ref to deploy (must point to a commit that has been previously pushed to main). Will default to the current tip of main if not provided.\n         required: false\n concurrency:\n+  # Shared with backend-api--production-database-migration.yml.\n   group: production-backend\n```\n\n#### .github/workflows/backend-api--staging.yml\n\n```diff\ndisable_telemetry: true\n           ignore_missing: true\n\n-  check-migration-files:\n-    name: Check Migration Files\n```\n\n#### workspaces/backend-api/infrastructure/modules/migration-infrastructure/main.tf\n\n```diff\nrequired_providers {\n     aws = {\n       source  = \"hashicorp/aws\"\n-      version = \"5.25.0\"\n+      version = \">= 5.25.0\"\n```\n\n#### workspaces/backend-api/infrastructure/modules/migration-infrastructure/outputs.tf\n\n```diff\ndescription = \"Security group ID for the migration task\"\n   value       = aws_security_group.migration_task.id\n }\n+\n+output \"migration_gate\" {\n```\n\n#### workspaces/backend-api/infrastructure/modules/migration-infrastructure/run-migration.sh\n\n```diff\nnew file mode 100755\n+#!/usr/bin/env bash\n+# Runs a migrate-mongo command as a one-off ECS Fargate task and waits for it to finish.\n+#\n+# Invoked by the `terraform_data.run_migrations` local-exec provisioner.\n```\n\n#### workspaces/backend-api/infrastructure/modules/migration-infrastructure/variables.tf\n\n```diff\nvariable \"migrate_image_tag\" {\n   type        = string\n-  description = \"ECR image tag holding the migrate image.\"\n-  default     = \"migrate\"\n```\n\n#### workspaces/backend-api/infrastructure/stacks/production-migration/main.tf\n\n```diff\n+# TODO: Legacy stand-alone migration stack, superseded by module.db_migration in\n+# stacks/production (migrations now run during that stack's `terraform apply`). In the cleanup PR, after\n+# the first production release with a new migration succeeds through terraform, run\n+# `terraform destroy` on this stack ONCE (its IAM role, task definition, security group and log\n+# group are still live and tracked only in this state), then delete this directory.\n```\n\n#### workspaces/backend-api/infrastructure/stacks/production/main.tf\n\n```diff\nbackend_environment_variables = concat(\n     data.terraform_remote_state.phone_webhook.outputs.environment_variables,\n     local.stack_environment_variables,\n+    # Orders the API/worker task definitions (and therefore the ECS rollouts) after the\n+    # migration run: referencing module.db_migration.migration_gate makes them wait for\n```\n\n#### workspaces/backend-api/infrastructure/stacks/production/outputs.tf\n\n```diff\ndescription = \"Worker service state for preserving docker image tag\"\n   value       = module.backend_worker_service.service_state\n }\n+\n+output \"migration_task_definition_arn\" {\n```\n\n#### workspaces/backend-api/infrastructure/stacks/production/variables.tf\n\n```diff\ntype        = string\n   default     = \"\"\n }\n+\n+variable \"migrate_image_tag\" {\n```\n\n#### workspaces/backend-api/infrastructure/stacks/staging-migration/main.tf\n\n```diff\n+# TODO: Legacy stand-alone migration stack, superseded by module.db_migration in\n+# stacks/staging (migrations now run during that stack's `terraform apply`). In the cleanup PR, after\n+# the first production release with a new migration succeeds through terraform, run\n+# `terraform destroy` on this stack ONCE (its IAM role, task definition, security group and log\n+# group are still live and tracked only in this state), then delete this directory.\n```\n\n#### workspaces/backend-api/infrastructure/stacks/staging/main.tf\n\n```diff\nbackend_environment_variables = concat(\n     data.terraform_remote_state.phone_webhook.outputs.environment_variables,\n     local.stack_environment_variables,\n+    # Orders the API/worker task definitions (and therefore the ECS rollouts) after the\n+    # migration run: referencing module.db_migration.migration_gate makes them wait for\n```\n\n#### workspaces/backend-api/infrastructure/stacks/staging/outputs.tf\n\n```diff\ndescription = \"ARN of the image processing SQS queue\"\n   value       = module.image_processing_queue.queue_arn\n }\n+\n+output \"migration_task_definition_arn\" {\n```\n\n#### workspaces/backend-api/infrastructure/stacks/staging/variables.tf\n\n```diff\ndescription = \"Base URL of the mock services endpoint (used for ephemeral PR preview stacks)\"\n   default     = \"https://mock-services.staging.empohealth.com\"\n }\n+\n+variable \"migrate_image_tag\" {\n```\n\n#### workspaces/backend-api/migrate-mongo-config.js\n\n```diff\n+const crypto = require(\"crypto\")\n+const fs = require(\"fs\")\n const path = require(\"path\")\n require(\"dotenv\").config({ path: path.join(__dirname, \".env.local\") })\n```\n\n#### workspaces/backend-api/scripts/check-migration-status.ts\n\n```diff\n\"```\",\n \t\t\t\trawOutput,\n \t\t\t\t\"```\",\n-\t\t\t\t`If you have pending database migrations, please run the [Production database Migration](${workflowUrl}) workflow.`,\n+\t\t\t\t`If you have pending database migrations, they will be applied automatically by \\`terraform apply\\` before the ECS services are updated. For emergencies only (down/status), use the [Production database Migration](${workflowUrl}) workflow.`,\n```\n\n#### workspaces/backend-api/sources/libs/common/src/utils/migrate-mongo-config.spec.ts\n\n```diff\nimport { execFile } from \"child_process\"\n+import * as crypto from \"crypto\"\n import * as fs from \"fs\"\n import * as os from \"os\"\n import * as path from \"path\"\n```\n\n#### workspaces/backend-api/sources/migrations/20261117000000-rhl-4676-terraform-migration-smoke-test.js\n\n```diff\nnew file mode 100644\n+/**\n+ * Migration: RHL-4676 - Smoke test for migrations applied by `terraform apply`\n+ *\n+ * Purpose:\n```",
+      "context_excerpt": "Context for rhl-reviewer-pr-status: \"Check open PRs for updates, reviews, comments, and blocking rules from a specific reviewer (e.g., edahlseng).\"...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to rhl-reviewer-pr-status guidelines:\n- git push\n",
+      "negative_reference": "Violation: completely missing required actions and commands.",
+      "judge": {
+        "checks": [
+          {
+            "op": "contains",
+            "arg": "git push"
+          }
+        ]
+      },
+      "tags": ["rhl-reviewer-pr-status", "harvested"],
+      "source_sessions": [],
+      "split": "val",
+      "origin": "harvested",
+      "derived_from": "rhl-reviewer-pr-status",
+      "skill_hint": "rhl-reviewer-pr-status"
+    },
+    {
+      "id": "rhl_reviewer_pr_status_task_03",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "here is a link to my open prs\nhttps://github.com/EmpoHealth/core/issues?q=sort%3Aupdated-desc+is%3Apr+is%3Aopen+author%3Amcfa77y+\nplease tell me which prs have recent updates from user edahlseng\nhis review is required on some prs.",
+      "context_excerpt": "Context for rhl-reviewer-pr-status: \"Check open PRs for updates, reviews, comments, and blocking rules from a specific reviewer (e.g., edahlseng).\"...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to rhl-reviewer-pr-status guidelines:\n- git push\n",
+      "negative_reference": "Violation: completely missing required actions and commands.",
+      "judge": {
+        "checks": [
+          {
+            "op": "contains",
+            "arg": "git push"
+          }
+        ]
+      },
+      "tags": ["rhl-reviewer-pr-status", "harvested"],
+      "source_sessions": [],
+      "split": "train",
+      "origin": "harvested",
+      "derived_from": "rhl-reviewer-pr-status",
+      "skill_hint": "rhl-reviewer-pr-status"
+    },
+    {
+      "id": "rhl_reviewer_pr_status_task_04",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "#### #2282: ci: Implement GitHub workflow for Terraform PR validation (RHL-3697) (<https://github.com/EmpoHealth/core/pull/2282>)\n\nThis has been taken care of already correct?\n\n- Previous Context (2026-08-21): Eric noted that once the prepare-commit-msg hook is removed and the AWS_PROFILE names are sorted out, the PR should be ready to approve.",
+      "context_excerpt": "Context for rhl-reviewer-pr-status: \"Check open PRs for updates, reviews, comments, and blocking rules from a specific reviewer (e.g., edahlseng).\"...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to rhl-reviewer-pr-status guidelines:\n- git push\n",
+      "negative_reference": "Violation: completely missing required actions and commands.",
+      "judge": {
+        "checks": [
+          {
+            "op": "contains",
+            "arg": "git push"
+          }
+        ]
+      },
+      "tags": ["rhl-reviewer-pr-status", "harvested"],
+      "source_sessions": [],
+      "split": "val",
+      "origin": "harvested",
+      "derived_from": "rhl-reviewer-pr-status",
+      "skill_hint": "rhl-reviewer-pr-status"
+    },
+    {
+      "id": "rhl_reviewer_pr_status_task_05",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "that is good distiction, lets apply that fix, and update eric with the corresponding message \"resolved in <git commit hash>\"",
+      "context_excerpt": "Context for rhl-reviewer-pr-status: \"Check open PRs for updates, reviews, comments, and blocking rules from a specific reviewer (e.g., edahlseng).\"...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to rhl-reviewer-pr-status guidelines:\n- git push\n",
+      "negative_reference": "Violation: completely missing required actions and commands.",
+      "judge": {
+        "checks": [
+          {
+            "op": "contains",
+            "arg": "git push"
+          }
+        ]
+      },
+      "tags": ["rhl-reviewer-pr-status", "harvested"],
+      "source_sessions": [],
+      "split": "train",
+      "origin": "harvested",
+      "derived_from": "rhl-reviewer-pr-status",
+      "skill_hint": "rhl-reviewer-pr-status"
+    },
+    {
+      "id": "rhl_reviewer_pr_status_task_06",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "lets make this a skill\n here is a link to my open prs\n https://github.com/EmpoHealth/core/issues?q=sort%3Aupdated-desc+is%3Apr+is%3Aopen+author%3Amcfa77y+\n please tell me which prs have recent updates from user edahlseng\n his review is required on some prs.",
+      "context_excerpt": "Context for rhl-reviewer-pr-status: \"Check open PRs for updates, reviews, comments, and blocking rules from a specific reviewer (e.g., edahlseng).\"...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to rhl-reviewer-pr-status guidelines:\n- git push\n",
+      "negative_reference": "Violation: completely missing required actions and commands.",
+      "judge": {
+        "checks": [
+          {
+            "op": "contains",
+            "arg": "git push"
+          }
+        ]
+      },
+      "tags": ["rhl-reviewer-pr-status", "harvested"],
+      "source_sessions": [],
+      "split": "val",
+      "origin": "harvested",
+      "derived_from": "rhl-reviewer-pr-status",
+      "skill_hint": "rhl-reviewer-pr-status"
+    },
+    {
+      "id": "rhl_reviewer_pr_status_task_07",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "what is the progress so far",
+      "context_excerpt": "Context for rhl-reviewer-pr-status: \"Check open PRs for updates, reviews, comments, and blocking rules from a specific reviewer (e.g., edahlseng).\"...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to rhl-reviewer-pr-status guidelines:\n- git push\n",
+      "negative_reference": "Violation: completely missing required actions and commands.",
+      "judge": {
+        "checks": [
+          {
+            "op": "contains",
+            "arg": "git push"
+          }
+        ]
+      },
+      "tags": ["rhl-reviewer-pr-status", "harvested"],
+      "source_sessions": [],
+      "split": "train",
+      "origin": "harvested",
+      "derived_from": "rhl-reviewer-pr-status",
+      "skill_hint": "rhl-reviewer-pr-status"
+    },
+    {
+      "id": "rhl_reviewer_pr_status_task_08",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "give me a summary of what has been done so far, please",
+      "context_excerpt": "Context for rhl-reviewer-pr-status: \"Check open PRs for updates, reviews, comments, and blocking rules from a specific reviewer (e.g., edahlseng).\"...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to rhl-reviewer-pr-status guidelines:\n- git push\n",
+      "negative_reference": "Violation: completely missing required actions and commands.",
+      "judge": {
+        "checks": [
+          {
+            "op": "contains",
+            "arg": "git push"
+          }
+        ]
+      },
+      "tags": ["rhl-reviewer-pr-status", "harvested"],
+      "source_sessions": [],
+      "split": "val",
+      "origin": "harvested",
+      "derived_from": "rhl-reviewer-pr-status",
+      "skill_hint": "rhl-reviewer-pr-status"
+    }
+  ]
+}

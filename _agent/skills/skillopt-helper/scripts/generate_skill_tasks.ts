@@ -26,6 +26,7 @@ export interface SkillTaskRecord {
   outcome: string;
   reference_kind: string;
   reference: string;
+  negative_reference?: string;
   judge: {
     checks: JudgeCheck[];
   };
@@ -214,6 +215,10 @@ export async function buildBenchmarkTasks(options: {
     `Apply ${skillName} instructions to validate and process repository changes.`,
     `Run standard ${skillName} pipeline ensuring all rules, exclusions, and constraints pass.`,
     `Verify code and configuration formatting according to ${skillName}.`,
+    `Check edge cases and enforce strict validation under ${skillName}.`,
+    `Perform clean execution without violating forbidden files or actions for ${skillName}.`,
+    `Handle repository updates adhering to all guidelines specified in ${skillName}.`,
+    `Validate task input and execute required sequence according to ${skillName}.`,
   ];
 
   const tasks: SkillTaskRecord[] = [];
@@ -228,6 +233,19 @@ export async function buildBenchmarkTasks(options: {
     const origin: 'harvested' | 'synthetic' = hasPrompt ? 'harvested' : 'synthetic';
     const split: 'train' | 'val' = i % 2 === 0 ? 'train' : 'val';
     const taskId = `${skillName.replaceAll('-', '_')}_task_${String(i + 1).padStart(2, '0')}`;
+    const taskChecks = checks.slice(0, 5);
+    const posArgs = taskChecks.filter((c) => c.op === 'contains').map((c) => c.arg);
+    const negArgs = taskChecks.filter((c) => c.op === 'not_contains').map((c) => c.arg);
+    const reference =
+      posArgs.length > 0
+        ? `Task completed according to ${skillName} guidelines:\n${posArgs.map((a) => `- ${a}`).join('\n')}\n`
+        : `Task completed according to ${skillName} guidelines. Validated all checks and constraints successfully.`;
+    const negative_reference =
+      negArgs.length > 0
+        ? `Violation: staged forbidden file or pattern: ${negArgs[0]}`
+        : posArgs.length > 0
+          ? 'Violation: completely missing required actions and commands.'
+          : '';
     tasks.push({
       id: taskId,
       project: projectDir,
@@ -237,9 +255,10 @@ export async function buildBenchmarkTasks(options: {
       attempted_solution: '',
       outcome: '',
       reference_kind: 'rules',
-      reference: '',
+      reference,
+      negative_reference,
       judge: {
-        checks: checks.slice(0, 5),
+        checks: taskChecks,
       },
       tags: [skillName, origin],
       source_sessions: [],
@@ -270,43 +289,82 @@ async function main(): Promise<void> {
   const program = new Command()
     .name('generate_skill_tasks')
     .description('Scaffold SkillOpt benchmark tasks directly from SKILL.md and past transcripts')
-    .requiredOption('--skill <name>', 'Target skill name (e.g. rhl-commit-push)')
+    .option('--skill <name>', 'Target skill name (e.g. rhl-commit-push)')
+    .option('--all', 'Generate benchmark tasks for all RHL and common skills')
     .option('--skill-path <path>', 'Explicit path to SKILL.md')
     .option('--output <path>', 'Destination JSON path')
-    .option('--max-tasks <number>', 'Number of benchmark tasks to generate', '4')
+    .option('--max-tasks <number>', 'Number of benchmark tasks to generate', '8')
     .option('--project <path>', 'Target project directory', defaultProject)
     .option('--sessions-dir <path>', 'OMP sessions directory', defaultSessionsDir)
     .action(async (opts) => {
-      const skillName = opts.skill as string;
-      const skillPath = opts.skillPath
-        ? resolve(opts.skillPath)
-        : join(defaultSkillsRoot, skillName, 'SKILL.md');
+      const maxTasks = Number.parseInt(opts.maxTasks, 10) || 8;
 
-      if (!existsSync(skillPath)) {
-        console.error(`Error: Skill file not found at ${skillPath}`);
+      const targetSkills: { name: string; path: string }[] = [];
+      if (opts.all) {
+        const common = [
+          'graphify',
+          'cmux',
+          'worktrunk',
+          'grilling',
+          'cloudflare',
+          'whiteboard',
+          'promote-script',
+          'ponytail',
+          'refresh-omp-model-config',
+          'unslop',
+          'wt-switch-create',
+          'empo-ai-diagnostics',
+        ];
+        try {
+          const dirs = readdirSync(defaultSkillsRoot, { withFileTypes: true });
+          for (const d of dirs) {
+            if (!d.isDirectory()) continue;
+            if (d.name.startsWith('rhl-') || common.includes(d.name)) {
+              const sp = join(defaultSkillsRoot, d.name, 'SKILL.md');
+              if (existsSync(sp)) {
+                targetSkills.push({ name: d.name, path: sp });
+              }
+            }
+          }
+        } catch (e) {
+          console.error(`Failed reading skills root: ${e}`);
+          process.exit(1);
+        }
+      } else if (opts.skill) {
+        const skillName = opts.skill as string;
+        const skillPath = opts.skillPath
+          ? resolve(opts.skillPath)
+          : join(defaultSkillsRoot, skillName, 'SKILL.md');
+        if (!existsSync(skillPath)) {
+          console.error(`Error: Skill file not found at ${skillPath}`);
+          process.exit(1);
+        }
+        targetSkills.push({ name: skillName, path: skillPath });
+      } else {
+        console.error('Error: Please specify either --skill <name> or --all.');
         process.exit(1);
       }
 
-      const outputPath = opts.output
-        ? resolve(opts.output)
-        : join(scriptsDir, `${skillName.replaceAll('-', '_')}_eval_tasks.json`);
+      for (const target of targetSkills) {
+        const outputPath =
+          opts.output && targetSkills.length === 1
+            ? resolve(opts.output)
+            : join(scriptsDir, `${target.name.replaceAll('-', '_')}_eval_tasks.json`);
 
-      const maxTasks = Number.parseInt(opts.maxTasks, 10) || 4;
+        const suite = await buildBenchmarkTasks({
+          skillName: target.name,
+          skillPath: target.path,
+          projectDir: opts.project,
+          sessionsDir: opts.sessionsDir,
+          maxTasks,
+        });
 
-      const suite = await buildBenchmarkTasks({
-        skillName,
-        skillPath,
-        projectDir: opts.project,
-        sessionsDir: opts.sessionsDir,
-        maxTasks,
-      });
-
-      await Bun.write(outputPath, `${JSON.stringify(suite, null, 2)}\n`);
-
-      const checksPerTask = suite.tasks[0]?.judge.checks.length ?? 0;
-      console.log(
-        `Successfully generated ${suite.tasks.length} tasks (${checksPerTask} checks per task) -> ${outputPath}`,
-      );
+        await Bun.write(outputPath, `${JSON.stringify(suite, null, 2)}\n`);
+        const checksPerTask = suite.tasks[0]?.judge.checks.length ?? 0;
+        console.log(
+          `Generated ${suite.tasks.length} tasks (${checksPerTask} checks per task) -> ${outputPath}`,
+        );
+      }
     });
 
   await program.parseAsync(process.argv);

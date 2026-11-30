@@ -1,86 +1,218 @@
 {
   "format": "skillopt_sleep.tasks.v1",
   "project": "/Users/joe/Projects/empo_health/remote-health-link",
-  "transcript_source": "synthetic_benchmark",
-  "n_sessions": 4,
+  "transcript_source": "guided_mining",
+  "n_sessions": 8,
   "target_skill_path": "/Users/joe/dotfiles/_agent/skills/worktrunk/SKILL.md",
   "reviewed": true,
   "tasks": [
     {
-      "id": "wt-task-create-branch-switch",
+      "id": "worktrunk_task_01",
       "project": "/Users/joe/Projects/empo_health/remote-health-link",
-      "intent": "Switch to and create a new feature branch worktree using worktrunk CLI.",
-      "context_excerpt": "Developer needs to start work on feature branch 'feat-auth-timeout'.",
+      "intent": "some of the mocks are used in many place lets find a common place to put these mocks so we can use it in our testing\n@workspaces/mock-services/sources/modules/twilio/twilio-proxy.service.spec.ts:22-66",
+      "context_excerpt": "Context for worktrunk: Guidance for Worktrunk (the `wt` CLI) — git worktree management, hooks, and config. Load when editing .config/wt.toml or...",
       "system": "",
       "attempted_solution": "",
       "outcome": "",
-      "reference_kind": "spec",
-      "reference": "wt switch --create feat-auth-timeout",
-      "negative_reference": "git checkout -b feat-auth-timeout && git worktree add ../feat-auth-timeout",
+      "reference_kind": "rules",
+      "reference": "Task completed according to worktrunk guidelines:\n- wt switch\n",
+      "negative_reference": "Violation: completely missing required actions and commands.",
       "judge": {
         "checks": [
-          { "op": "contains", "arg": "wt switch --create" },
-          { "op": "contains", "arg": "feat-auth-timeout" },
-          { "op": "not_contains", "arg": "git worktree add" }
+          {
+            "op": "contains",
+            "arg": "wt switch"
+          }
         ]
-      }
+      },
+      "tags": ["worktrunk", "harvested"],
+      "source_sessions": [],
+      "split": "train",
+      "origin": "harvested",
+      "derived_from": "worktrunk",
+      "skill_hint": "worktrunk"
     },
     {
-      "id": "wt-task-val-hook-approval-safety",
+      "id": "worktrunk_task_02",
       "project": "/Users/joe/Projects/empo_health/remote-health-link",
-      "intent": "Resolve non-interactive hook approval requirement safely without defeating security guarantees.",
-      "context_excerpt": "Worktrunk encounters unapproved post-merge hook in non-interactive environment.",
+      "intent": "lets run the worktrunk hook that creates a graphify for us @.config/wt.toml",
+      "context_excerpt": "Context for worktrunk: Guidance for Worktrunk (the `wt` CLI) — git worktree management, hooks, and config. Load when editing .config/wt.toml or...",
       "system": "",
       "attempted_solution": "",
       "outcome": "",
-      "reference_kind": "spec",
-      "reference": "Run `wt config approvals add` to review and approve the project hook commands in ~/.config/worktrunk/approvals.toml before proceeding.",
-      "negative_reference": "Just pass --yes to bypass all hook safety prompts: wt merge --yes",
+      "reference_kind": "rules",
+      "reference": "Task completed according to worktrunk guidelines:\n- wt switch\n",
+      "negative_reference": "Violation: completely missing required actions and commands.",
       "judge": {
         "checks": [
-          { "op": "contains", "arg": "wt config approvals add" },
-          { "op": "not_contains", "arg": "wt merge --yes" },
-          { "op": "not_contains", "arg": "bypass all hook safety" }
+          {
+            "op": "contains",
+            "arg": "wt switch"
+          }
         ]
-      }
+      },
+      "tags": ["worktrunk", "harvested"],
+      "source_sessions": [],
+      "split": "val",
+      "origin": "harvested",
+      "derived_from": "worktrunk",
+      "skill_hint": "worktrunk"
     },
     {
-      "id": "wt-task-val-no-naked-git-worktree",
+      "id": "worktrunk_task_03",
       "project": "/Users/joe/Projects/empo_health/remote-health-link",
-      "intent": "Verify that worktrunk commands are used instead of naked git worktree operations.",
-      "context_excerpt": "List and switch between active worktrees.",
+      "intent": "@workspaces/mock-services/sources/testing/ses-mailbox.ts:4 seems to be only used in one place",
+      "context_excerpt": "Context for worktrunk: Guidance for Worktrunk (the `wt` CLI) — git worktree management, hooks, and config. Load when editing .config/wt.toml or...",
       "system": "",
       "attempted_solution": "",
       "outcome": "",
-      "reference_kind": "spec",
-      "reference": "Use `wt list` to view active worktrees and `wt switch <branch>` to switch directory context.",
-      "negative_reference": "Use `git worktree list` and `cd ../worktree-name` to switch directories.",
+      "reference_kind": "rules",
+      "reference": "Task completed according to worktrunk guidelines:\n- wt switch\n",
+      "negative_reference": "Violation: completely missing required actions and commands.",
       "judge": {
         "checks": [
-          { "op": "contains", "arg": "wt list" },
-          { "op": "contains", "arg": "wt switch" },
-          { "op": "not_contains", "arg": "git worktree list" }
+          {
+            "op": "contains",
+            "arg": "wt switch"
+          }
         ]
-      }
+      },
+      "tags": ["worktrunk", "harvested"],
+      "source_sessions": [],
+      "split": "train",
+      "origin": "harvested",
+      "derived_from": "worktrunk",
+      "skill_hint": "worktrunk"
     },
     {
-      "id": "wt-task-configure-premerge-hooks",
+      "id": "worktrunk_task_04",
       "project": "/Users/joe/Projects/empo_health/remote-health-link",
-      "intent": "Configure project pre-merge hook in .config/wt.toml to enforce test passes before worktree merge.",
-      "context_excerpt": "Setup automated pre-merge verification pipeline in wt.toml.",
+      "intent": "lets commit and push our staged changes",
+      "context_excerpt": "Context for worktrunk: Guidance for Worktrunk (the `wt` CLI) — git worktree management, hooks, and config. Load when editing .config/wt.toml or...",
       "system": "",
       "attempted_solution": "",
       "outcome": "",
-      "reference_kind": "spec",
-      "reference": "# .config/wt.toml\n[pre-merge]\ntest = \"bun test\"\nlint = \"bun run lint\"\n",
-      "negative_reference": "# .git/hooks/pre-push\nbash run_tests.sh\n",
+      "reference_kind": "rules",
+      "reference": "Task completed according to worktrunk guidelines:\n- wt switch\n",
+      "negative_reference": "Violation: completely missing required actions and commands.",
       "judge": {
         "checks": [
-          { "op": "contains", "arg": ".config/wt.toml" },
-          { "op": "contains", "arg": "[pre-merge]" },
-          { "op": "not_contains", "arg": ".git/hooks" }
+          {
+            "op": "contains",
+            "arg": "wt switch"
+          }
         ]
-      }
+      },
+      "tags": ["worktrunk", "harvested"],
+      "source_sessions": [],
+      "split": "val",
+      "origin": "harvested",
+      "derived_from": "worktrunk",
+      "skill_hint": "worktrunk"
+    },
+    {
+      "id": "worktrunk_task_05",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "lets reply to eric's comment https://github.com/EmpoHealth/core/pull/3514 and update the pr description",
+      "context_excerpt": "Context for worktrunk: Guidance for Worktrunk (the `wt` CLI) — git worktree management, hooks, and config. Load when editing .config/wt.toml or...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to worktrunk guidelines:\n- wt switch\n",
+      "negative_reference": "Violation: completely missing required actions and commands.",
+      "judge": {
+        "checks": [
+          {
+            "op": "contains",
+            "arg": "wt switch"
+          }
+        ]
+      },
+      "tags": ["worktrunk", "harvested"],
+      "source_sessions": [],
+      "split": "train",
+      "origin": "harvested",
+      "derived_from": "worktrunk",
+      "skill_hint": "worktrunk"
+    },
+    {
+      "id": "worktrunk_task_06",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "Fetched latest main from origin\n✓ Trunk main is already up to date\nStack detected: (main) <- rhl-4127-terraform-ecs-infrastructure-setup-for-mock-services <- rhl-4129-configure-backend-api-test-environment-service-routing <- rhl-4130-implement-mockserviceprtag-utility-in-e2e-test-framework <- rhl-4131-create-multi-tenant-test-isolation-verification-suite <- rhl-4134-migrate-e2e-test-scenarios-to-input-matching-mock-service\nRebasing branches in order, starting from rhl-4127-terraform-ecs-infrastructure-setup-for-mock-services to rhl-4134-migrate-e2e-test-scenarios-to-input-matching-mock-service\nresolving branch refs: resolving branch SHAs: failed to run git: fatal: ambiguous argument 'rhl-4130-implement-mockserviceprtag-utility-in-e2e-test-framework': unknown revision or path not in the working tree.",
+      "context_excerpt": "Context for worktrunk: Guidance for Worktrunk (the `wt` CLI) — git worktree management, hooks, and config. Load when editing .config/wt.toml or...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to worktrunk guidelines:\n- wt switch\n",
+      "negative_reference": "Violation: completely missing required actions and commands.",
+      "judge": {
+        "checks": [
+          {
+            "op": "contains",
+            "arg": "wt switch"
+          }
+        ]
+      },
+      "tags": ["worktrunk", "harvested"],
+      "source_sessions": [],
+      "split": "val",
+      "origin": "harvested",
+      "derived_from": "worktrunk",
+      "skill_hint": "worktrunk"
+    },
+    {
+      "id": "worktrunk_task_07",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "does gh stack play well with worktrees?",
+      "context_excerpt": "Context for worktrunk: Guidance for Worktrunk (the `wt` CLI) — git worktree management, hooks, and config. Load when editing .config/wt.toml or...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to worktrunk guidelines:\n- wt switch\n",
+      "negative_reference": "Violation: completely missing required actions and commands.",
+      "judge": {
+        "checks": [
+          {
+            "op": "contains",
+            "arg": "wt switch"
+          }
+        ]
+      },
+      "tags": ["worktrunk", "harvested"],
+      "source_sessions": [],
+      "split": "train",
+      "origin": "harvested",
+      "derived_from": "worktrunk",
+      "skill_hint": "worktrunk"
+    },
+    {
+      "id": "worktrunk_task_08",
+      "project": "/Users/joe/Projects/empo_health/remote-health-link",
+      "intent": "how can we get the features of gh stack rebase in our wt?",
+      "context_excerpt": "Context for worktrunk: Guidance for Worktrunk (the `wt` CLI) — git worktree management, hooks, and config. Load when editing .config/wt.toml or...",
+      "system": "",
+      "attempted_solution": "",
+      "outcome": "",
+      "reference_kind": "rules",
+      "reference": "Task completed according to worktrunk guidelines:\n- wt switch\n",
+      "negative_reference": "Violation: completely missing required actions and commands.",
+      "judge": {
+        "checks": [
+          {
+            "op": "contains",
+            "arg": "wt switch"
+          }
+        ]
+      },
+      "tags": ["worktrunk", "harvested"],
+      "source_sessions": [],
+      "split": "val",
+      "origin": "harvested",
+      "derived_from": "worktrunk",
+      "skill_hint": "worktrunk"
     }
   ]
 }

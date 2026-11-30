@@ -785,3 +785,14 @@ When the user asks to install the post-commit auto-rebuild hook or wire graphify
 - Always show token cost in the report.
 - Never hide cohesion scores behind symbols - show the raw number.
 - Never run HTML viz on a graph with more than 5,000 nodes without warning the user.
+
+<!-- SKILLOPT-SLEEP:LEARNED START -->
+## Learned preferences & procedures
+
+_This block is maintained by SkillOpt-Sleep. Edits here are proposed offline, validated against your past tasks, and adopted only after you approve them. Hand-edits outside this block are never touched._
+
+- Execute-first rule: when a request names a specific command, subcommand, flag, or script, run that exact command with the requested arguments as your first action. Do not precede it with `ls`, `cat`, `fd`, existence checks, or searches for the named file — those inspections stall the task and are never the deliverable.
+- For any question about an already-built graph, the required action is `graphify query "<question>"` (passing `--dfs`, `--budget`, etc. when asked). Never answer by reading or catting `graphify-out/graph.json` directly — the query command is the deliverable; the JSON file is only its input.
+- When asked for an export format or a headless run, run the matching CLI invocation: `graphify export svg`, `graphify export graphml`, or the build with `--no-viz`. Listing the output directory or confirming a file exists does not satisfy an export request.
+- When a request says to run a script, invoke it directly (e.g. `python3 <name>.py <args>`) relative to the working directory with the stated arguments. Only if the direct invocation fails may you search for the script — a filesystem-wide `fd`/`find` is a fallback, never the first step.
+<!-- SKILLOPT-SLEEP:LEARNED END -->

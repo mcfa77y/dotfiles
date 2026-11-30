@@ -31,8 +31,11 @@ This skill operates in **guided checkpoints**:
 1. **Draft Title & Description**:
    - Write a clear title and structured description (Overview, User Impact, Technical Requirements, Acceptance Criteria).
    - Write content to a temporary scratch file (e.g., `docs/temp-ticket-desc.md` or `<appDataDir>/brain/<conversation-id>/scratch/ticket-desc.md`).
-2. **Create Ticket**:
-   - Call `mcp__linear-mcp-server__save_issue` (or `linear issue create` CLI fallback) using the `RHL` team (`4670d896-c578-43a1-b8cf-50043d74d669`) and `In Progress` status (`783efcac-f56e-4732-ba56-45f68ded7961`).
+2. **Check for Existing Ticket**:
+   - Call `mcp__linear_list_issues` with keywords from the title or branch to check if a ticket already exists.
+   - If a matching ticket is already open, reuse its identifier (e.g. `RHL-4485`) and skip creation.
+3. **Create Ticket** (if no existing ticket found):
+   - Call `mcp__linear_save_issue` (or `linear issue create` CLI fallback) using the `RHL` team (`4670d896-c578-43a1-b8cf-50043d74d669`) and `In Progress` status (`783efcac-f56e-4732-ba56-45f68ded7961`).
    - Remove the temporary scratch file once created.
    - Extract the generated issue identifier (e.g., `RHL-4485`).
 
